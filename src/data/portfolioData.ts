@@ -1,7 +1,11 @@
 export interface PersonalInfo {
   name: string;
+  handle: string;
   title: string;
   eyebrow: string;
+  yearsOfExperience: string;
+  yearsLabel: string;
+  focus: string;
   headlinePrefix: string;
   headlineAccent1: string;
   headlineMiddle: string;
@@ -11,10 +15,13 @@ export interface PersonalInfo {
   bio: string;
   aboutHeadline: string;
   aboutText: string;
+  phoneDisplay: string;
+  phoneHref: string;
   whatsappNumber: string;
   whatsappMessage: string;
   email: string;
   github: string;
+  githubHandle: string;
   linkedin: string;
   twitter: string;
   instagram: string;
@@ -22,6 +29,7 @@ export interface PersonalInfo {
 
 export interface ProjectItem {
   id: string;
+  folderSlug: string;
   title: string;
   year: string;
   category: '0 → 1' | 'RESEARCH' | 'GROWTH';
@@ -60,17 +68,53 @@ export interface TechnologyItem {
   color: string;
 }
 
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  points: string[];
+}
+
+export interface AccomplishmentItem {
+  title: string;
+  description: string;
+}
+
+export interface ResumeData {
+  summary: string;
+  cvUrl: string;
+  cvFilename: string;
+  experience: ExperienceItem[];
+  accomplishments: AccomplishmentItem[];
+}
+
+export interface SkillCategoryItem {
+  id: 'frontend' | 'backend' | 'infrastructure';
+  title: string;
+  shortLabel: string;
+  color: string;
+  bgColor: string;
+  borderColor: string;
+  skills: string[];
+}
+
 export const PORTFOLIO_DATA: {
   personal: PersonalInfo;
   projects: ProjectItem[];
   certifications: CertificationItem[];
   articles: ArticleItem[];
   technologies: TechnologyItem[];
+  skillCategories: SkillCategoryItem[];
+  resume: ResumeData;
 } = {
   personal: {
     name: "Hiram Karomo",
+    handle: "hiram",
     title: "Software Engineer · Full Stack & Systems Developer",
     eyebrow: "SOFTWARE ENGINEER · NAIROBI, KENYA",
+    yearsOfExperience: "3+ years",
+    yearsLabel: "3+ Years of experience",
+    focus: "Go, systems programming, database internals, system & app development, automations",
     headlinePrefix: "I turn ideas into ",
     headlineAccent1: "clear custom direction",
     headlineMiddle: " & ship with cross-functional teams software that ",
@@ -80,10 +124,13 @@ export const PORTFOLIO_DATA: {
     bio: "Full stack engineer who ships fast and digs deep into systems. Specializing in modern web applications, AI integration, and sleek interactive frontends.",
     aboutHeadline: "High-Converting Websites, Mobile Apps & Digital Growth",
     aboutText: "I'm Hiram Karomo — Full Stack & Systems Engineer and Founder of Ascendancy Solutions. We engineer high-converting custom websites, powerful cross-platform mobile apps, bespoke visual branding, and AI-driven workflow automations that transform ideas into scalable revenue.",
+    phoneDisplay: "+254 715 641 618",
+    phoneHref: "+254715641618",
     whatsappNumber: "254715641618",
     whatsappMessage: "Hello Hiram, From your portfolio, Let's talk business",
     email: "hiramkaromo139@gmail.com",
     github: "https://github.com/hiramka",
+    githubHandle: "github.com/hiramka",
     linkedin: "https://linkedin.com/in/hiramkaromo",
     twitter: "https://x.com/hiramkaromo",
     instagram: "https://www.instagram.com/ascendancysolutions/",
@@ -92,6 +139,7 @@ export const PORTFOLIO_DATA: {
   projects: [
     {
       id: 'sportsman',
+      folderSlug: 'sportsman-ke/',
       title: 'Sportsman.ke',
       year: '2025',
       category: '0 → 1',
@@ -109,6 +157,7 @@ export const PORTFOLIO_DATA: {
     },
     {
       id: 'citycare',
+      folderSlug: 'citycare-pos/',
       title: 'CityCare Hospital POS & Outpatient Billing System',
       year: '2025',
       category: 'RESEARCH',
@@ -125,6 +174,7 @@ export const PORTFOLIO_DATA: {
     },
     {
       id: 'ascendancy-agency',
+      folderSlug: 'ascendancy-solutions/',
       title: 'Ascendancy Solutions Digital Agency App',
       year: '2025',
       category: 'GROWTH',
@@ -142,6 +192,7 @@ export const PORTFOLIO_DATA: {
     },
     {
       id: 'pastlens',
+      folderSlug: 'pastlens-v2.0/',
       title: 'PastLens AI Digital Museum',
       year: '2025',
       category: '0 → 1',
@@ -153,8 +204,8 @@ export const PORTFOLIO_DATA: {
         'Smooth-scroll, animated UI (Lenis + Framer Motion + WebGL via OGL)',
       ],
       techStack: [
-        'React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 
-        'Lenis', 'OGL (WebGL)', 'Express', 'MongoDB', 'Google Gemini API', 'Redis'
+        'React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Framer Motion',
+        'Lenis', 'OGL (WebGL)', 'Express', 'MongoDB', 'Google Gemini API', 'Redis',
       ],
       githubUrl: 'https://github.com/Past-Lens/past_lens',
       liveUrl: 'https://pastlens.vercel.app/',
@@ -198,7 +249,7 @@ export const PORTFOLIO_DATA: {
       readTime: '5 min read',
       category: 'DEVOPS',
       summary: 'Essential Git workflow patterns, branching strategies, and interactive rebase tips for software engineers.',
-      link: 'https://dev.to/waithaka_dev/building-real-time-apps-with-websockets-44md',
+      link: 'https://dev.to/waithaka_dev',
     },
     {
       id: 'art-2',
@@ -242,4 +293,87 @@ export const PORTFOLIO_DATA: {
     { name: 'REACT', color: 'text-cyan-400', badge: '⚛' },
     { name: 'C++', color: 'text-blue-500', badge: 'C++' },
   ],
+
+  skillCategories: [
+    {
+      id: 'frontend',
+      title: 'Frontend & UI Engineering',
+      shortLabel: 'Frontend',
+      color: 'text-blue-400',
+      bgColor: 'bg-blue-500/10',
+      borderColor: 'border-blue-500/30',
+      skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'WebGL', 'Zustand', 'HTML5/CSS3', 'Responsive Design', 'PWA'],
+    },
+    {
+      id: 'backend',
+      title: 'Backend & AI Systems',
+      shortLabel: 'Backend & AI',
+      color: 'text-emerald-400',
+      bgColor: 'bg-emerald-500/10',
+      borderColor: 'border-emerald-500/30',
+      skills: ['Node.js', 'Express', 'NestJS', 'Python', 'Flask', 'FastAPI', 'Google Gemini API', 'RESTful APIs', 'WebSockets', 'JWT Auth'],
+    },
+    {
+      id: 'infrastructure',
+      title: 'Databases & Infrastructure',
+      shortLabel: 'Databases & Infra',
+      color: 'text-purple-400',
+      bgColor: 'bg-purple-500/10',
+      borderColor: 'border-purple-500/30',
+      skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Prisma ORM', 'TypeORM', 'Redis', 'Docker', 'Vercel', 'Git & GitHub', 'Linux / Bash'],
+    },
+  ],
+
+  resume: {
+    summary:
+      'IT professional with practical experience in ICT support, network operations and software engineering, with hands-on exposure gained at Kenya Pipeline Company and in software development environments. Skilled in application support and maintenance, Microsoft 365 administration, database support, network troubleshooting, and cybersecurity monitoring fundamentals.',
+    cvUrl: '/Hiram_Karomo_CV.pdf',
+    cvFilename: 'Hiram_Karomo_CV.pdf',
+    experience: [
+      {
+        role: 'Network Support & ICT Operations (Attaché)',
+        company: 'Kenya Pipeline Company (KPC), Nakuru Station',
+        period: 'Attaché',
+        points: [
+          'Provided first-line network support and troubleshooting for the ICT department, contributing to a 3-month uninterrupted uptime record across critical pipeline operations systems.',
+          'Diagnosed and resolved over 15 LAN/WAN connectivity incidents, applying TCP/IP, DNS, DHCP, and IP addressing knowledge in a live enterprise environment.',
+          "Assisted in the configuration and maintenance of routers, switches, and network devices across KPC's Nakuru station infrastructure.",
+          'Supported real-time network performance monitoring, identifying and escalating faults to reduce average fault resolution time within the ICT team.',
+        ],
+      },
+      {
+        role: 'Project Manager',
+        company: 'KEMU Students Research Center, Meru, Kenya',
+        period: 'Academic Period',
+        points: [
+          'Led a team of 4 students, coordinating activities and delivering 3 academic projects on time within a 7-month period.',
+          'Managed end-to-end documentation and task delegation, improving team output consistency across concurrent projects.',
+          'Successfully incubated 2 student-led projects from ideation through to full maturity and stakeholder presentation.',
+        ],
+      },
+      {
+        role: 'Lead Full Stack Engineer & Founder',
+        company: 'Ascendancy Solutions, Nairobi, Kenya',
+        period: '2024 — Present',
+        points: [
+          'Architecting production React 19 & NestJS web applications, Safaricom Daraja M-Pesa STK Push pipelines, and RESTful microservices.',
+          'Delivering healthcare POS systems, sports logistics portals, and high-converting enterprise digital applications.',
+        ],
+      },
+    ],
+    accomplishments: [
+      {
+        title: '🏆 1st Runner-Up @ National AI Hackathon',
+        description: 'Built PastLens — AI digital museum & cultural heritage archiving platform with WebGL artifacts & Gemini AI.',
+      },
+      {
+        title: '🛡️ Cisco Certified Security & Network Specialist',
+        description: 'Completed Cisco Ethical Hacker, Cisco Networking Essentials, and Cisco CPA Programming in C++ certifications.',
+      },
+      {
+        title: '🚀 Founder & Lead Developer @ Ascendancy Solutions',
+        description: 'Building enterprise full-stack healthcare POS, e-commerce monorepos, and speech AI integrations for clients.',
+      },
+    ],
+  },
 };

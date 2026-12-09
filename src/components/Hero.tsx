@@ -5,11 +5,7 @@ import {
   RotateCcw,
   Sparkles,
   Folder,
-  Terminal,
-  Coffee,
-  Sun,
-  Moon,
-  PhoneCall
+  Terminal
 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { soundFx } from '../utils/soundEffects';
@@ -80,14 +76,16 @@ export const Hero: React.FC<HeroProps> = ({
   const [positions, setPositions] = useState<{ [key: string]: Position }>(getInitialPositions);
   const [activeDrag, setActiveDrag] = useState<string | null>(null);
   const dragStartRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [lampOn, setLampOn] = useState(true);
+  const pointerOriginRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
+  const didDragRef = useRef(false);
+  const hasCustomPositionsRef = useRef(false);
   const [phoneRinging, setPhoneRinging] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
       const mobile = window.innerWidth < 768;
       setIsMobile(mobile);
-      if (!activeDrag) {
+      if (!activeDrag && !hasCustomPositionsRef.current) {
         setPositions(getInitialPositions());
       }
     };
@@ -96,20 +94,32 @@ export const Hero: React.FC<HeroProps> = ({
   }, [activeDrag]);
 
   const resetPositions = () => {
+    hasCustomPositionsRef.current = false;
     setPositions(getInitialPositions());
   };
 
-  const handlePointerDown = (id: string, e: React.PointerEvent) => {
+  const handlePointerDown = (id: string, e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
     setActiveDrag(id);
+    didDragRef.current = false;
+    pointerOriginRef.current = { x: e.clientX, y: e.clientY };
     dragStartRef.current = {
       x: e.clientX - positions[id].x,
       y: e.clientY - positions[id].y,
     };
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
-  const handlePointerMove = (id: string, e: React.PointerEvent) => {
+  const handlePointerMove = (id: string, e: React.PointerEvent<HTMLDivElement>) => {
     if (activeDrag !== id) return;
+    const distance = Math.hypot(
+      e.clientX - pointerOriginRef.current.x,
+      e.clientY - pointerOriginRef.current.y
+    );
+    if (!didDragRef.current && distance < 5) return;
+
+    didDragRef.current = true;
+    hasCustomPositionsRef.current = true;
     const newX = e.clientX - dragStartRef.current.x;
     const newY = e.clientY - dragStartRef.current.y;
 
@@ -122,11 +132,21 @@ export const Hero: React.FC<HeroProps> = ({
     }));
   };
 
-  const handlePointerUp = (id: string, e: React.PointerEvent) => {
+  const handlePointerUp = (id: string, e: React.PointerEvent<HTMLDivElement>) => {
     if (activeDrag === id) {
       setActiveDrag(null);
-      (e.target as HTMLElement).releasePointerCapture(e.pointerId);
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
     }
+  };
+
+  const runIfNotDragged = (action: () => void) => {
+    if (didDragRef.current) {
+      didDragRef.current = false;
+      return;
+    }
+    action();
   };
 
   return (
@@ -138,17 +158,41 @@ export const Hero: React.FC<HeroProps> = ({
             <Sparkles size={14} /> CANVAS BLUEPRINT WORKSPACE
           </span>
 
-          {/* Live Web3 Socket Telemetry Badge */}
+          {/* Live Binance Spot WebSocket Badge */}
           <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#0d1424] border border-[#1e2e4a] text-[11px] font-mono shadow-sm">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              {web3Data.status === 'connected' && (
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              )}
+              <span
+                className={`relative inline-flex rounded-full h-2 w-2 ${
+                  web3Data.status === 'connected'
+                    ? 'bg-emerald-500'
+                    : web3Data.status === 'offline'
+                    ? 'bg-rose-500'
+                    : 'bg-amber-400'
+                }`}
+              ></span>
             </span>
-            <span className="text-emerald-400 font-bold">WEB3</span>
+            <span
+              className={`font-bold ${
+                web3Data.status === 'connected'
+                  ? 'text-emerald-400'
+                  : web3Data.status === 'offline'
+                  ? 'text-rose-400'
+                  : 'text-amber-400'
+              }`}
+            >
+              {web3Data.status === 'connected' ? 'LIVE WS' : web3Data.status.toUpperCase()}
+            </span>
             <span className="text-slate-600">|</span>
-            <span className="text-slate-200 font-bold">ETH ${web3Data.ethPrice}</span>
+            <span className="text-slate-200 font-bold">
+              ETH {web3Data.ethPrice ? `$${web3Data.ethPrice}` : '--'}
+            </span>
             <span className="hidden sm:inline text-slate-600">|</span>
-            <span className="hidden sm:inline text-amber-400">{web3Data.gasGwei} Gwei</span>
+            <span className="hidden sm:inline text-sky-400">
+              SOL {web3Data.solPrice ? `$${web3Data.solPrice}` : '--'}
+            </span>
           </div>
         </div>
 
@@ -312,10 +356,10 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('coffee', e)}
           onPointerMove={(e) => handlePointerMove('coffee', e)}
           onPointerUp={(e) => handlePointerUp('coffee', e)}
-          onClick={() => {
+          onClick={() => runIfNotDragged(() => {
             soundFx.playCoffeeSip();
             import('canvas-confetti').then((m) => m.default({ particleCount: 40, spread: 50, origin: { x: 0.2, y: 0.2 } }));
-          }}
+          })}
           title="Click for coffee ☕"
         >
           <div className="animate-float-slow">
@@ -323,7 +367,7 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="/images/coffee1.png"
                 alt="Coffee Cup"
-                className="w-14 h-18 object-contain pointer-events-none"
+                className="w-14 h-[72px] object-contain pointer-events-none"
               />
             </div>
             <span className="px-2.5 py-0.5 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 inline-block mt-1">
@@ -401,7 +445,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="font-semibold text-slate-900 pt-1 text-sm">Ship it.</div>
               <div className="font-semibold text-slate-900 text-sm">Ask why twice.</div>
               <div className="font-semibold text-slate-900 text-sm">Fewer moving parts.</div>
-              <div className="text-[#ff5533] italic font-bold text-sm pt-1">3+ Years of experience</div>
+              <div className="text-[#ff5533] italic font-bold text-sm pt-1">{PORTFOLIO_DATA.personal.yearsLabel}</div>
             </div>
             <span className="px-3 py-1 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 inline-block mt-2">
               Move me around
@@ -418,10 +462,10 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('lamp', e)}
           onPointerMove={(e) => handlePointerMove('lamp', e)}
           onPointerUp={(e) => handlePointerUp('lamp', e)}
-          onClick={() => {
+          onClick={() => runIfNotDragged(() => {
             soundFx.playLampSwitch();
             onToggleTheme?.();
-          }}
+          })}
           title={darkMode ? "Switch to Light Mode 💡" : "Switch to Dark Mode 🌙"}
         >
           <div className="animate-float-reverse">
@@ -432,7 +476,7 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="/images/bluelamp1.png"
                 alt="Desk Lamp"
-                className={`w-26 h-26 object-contain filter drop-shadow-2xl transition-all ${darkMode ? 'brightness-125 scale-105' : 'brightness-90 opacity-80'}`}
+                className={`w-[104px] h-[104px] object-contain filter drop-shadow-2xl transition-all ${darkMode ? 'brightness-125 scale-105' : 'brightness-90 opacity-80'}`}
               />
             </div>
             <span className="px-3 py-1 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 block w-max mx-auto mt-1 cursor-pointer hover:border-yellow-400 transition-colors">
@@ -450,14 +494,14 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('phone', e)}
           onPointerMove={(e) => handlePointerMove('phone', e)}
           onPointerUp={(e) => handlePointerUp('phone', e)}
-          onClick={() => {
+          onClick={() => runIfNotDragged(() => {
             soundFx.playPhoneRing();
             setPhoneRinging(true);
             onOpenContact();
             const el = document.getElementById('contact');
             el?.scrollIntoView({ behavior: 'smooth' });
             setTimeout(() => setPhoneRinging(false), 2000);
-          }}
+          })}
           title="Click to open Contact 📞"
         >
           <div className="animate-float-slow">
@@ -466,7 +510,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <img
                   src="/images/blue_phone.png"
                   alt="Retro Phone"
-                  className="w-22 h-22 object-contain filter drop-shadow-2xl"
+                  className="w-[88px] h-[88px] object-contain filter drop-shadow-2xl"
                 />
               </div>
             </div>
@@ -485,12 +529,12 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('folder', e)}
           onPointerMove={(e) => handlePointerMove('folder', e)}
           onPointerUp={(e) => handlePointerUp('folder', e)}
-          onClick={() => {
+          onClick={() => runIfNotDragged(() => {
             soundFx.playFolderOpen();
             onOpenFolder();
             const el = document.getElementById('skills');
             el?.scrollIntoView({ behavior: 'smooth' });
-          }}
+          })}
           title="Click to open Tech Stack 📁"
         >
           <div className="animate-float-medium">
@@ -514,10 +558,10 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('terminal', e)}
           onPointerMove={(e) => handlePointerMove('terminal', e)}
           onPointerUp={(e) => handlePointerUp('terminal', e)}
-          onClick={() => {
+          onClick={() => runIfNotDragged(() => {
             soundFx.playTerminalClack();
             onOpenTerminal();
-          }}
+          })}
         >
           <div className="relative w-[280px] p-4 rounded-2xl bg-[#e0f2fe]/95 border border-sky-300 shadow-2xl font-mono text-xs cursor-pointer space-y-2 hover:border-sky-400 transition-colors text-left">
             <div className="flex items-center justify-between border-b border-sky-200 pb-2">
@@ -526,17 +570,19 @@ export const Hero: React.FC<HeroProps> = ({
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block" />
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500 inline-block" />
               </div>
-              <span className="text-[11px] text-sky-800 font-bold">Hiram ~ zsh</span>
+              <span className="text-[11px] text-sky-800 font-bold">{PORTFOLIO_DATA.personal.name.split(' ')[0]} ~ zsh</span>
             </div>
 
             <div className="space-y-1.5 text-[11px]">
               <div>
                 <span className="text-blue-600 font-bold">~ $ who_am_i</span>
-                <p className="text-slate-800 font-medium pl-2">Full Stack Engineer · Founder, Ascendancy Solutions · Nairobi · 2+ years</p>
+                <p className="text-slate-800 font-medium pl-2">
+                  {PORTFOLIO_DATA.personal.title} · {PORTFOLIO_DATA.personal.location} · {PORTFOLIO_DATA.personal.yearsOfExperience}
+                </p>
               </div>
               <div>
                 <span className="text-blue-600 font-bold">~ $ focus</span>
-                <p className="text-slate-800 font-medium pl-2">Go, systems programming, database internals, system & app development,automations </p>
+                <p className="text-slate-800 font-medium pl-2">{PORTFOLIO_DATA.personal.focus}</p>
               </div>
               <div className="text-blue-600 font-bold animate-pulse">~ $ _</div>
             </div>

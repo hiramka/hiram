@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ExternalLink, Github, CheckCircle2, Cpu, Server, Layers } from 'lucide-react';
+import { X, ExternalLink, Github, CheckCircle2, Cpu, Layers } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
 
 interface CaseStudyModalProps {

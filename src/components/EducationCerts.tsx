@@ -1,36 +1,15 @@
 import React from 'react';
 import { ScrollReveal } from './ScrollReveal';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const EducationCerts: React.FC = () => {
-  const certs = [
-    {
-      title: 'Ethical Hacker',
-      issueDate: 'Issued 02 Dec 2025',
-      badge: 'CERTIFICATION',
-      imageUrl: '/images/education/cisco-ethical-hacker.png',
-      issuer: 'Cisco Networking Academy',
-    },
-    {
-      title: 'Networking Essentials',
-      issueDate: 'Issued 23 Apr 2024',
-      badge: 'CERTIFICATION',
-      imageUrl: '/images/education/cisco-networking-essentials.png',
-      issuer: 'Cisco Networking Academy',
-    },
-    {
-      title: 'Partner: CPA - Programming Essentials in C++',
-      issueDate: 'Issued 23 Nov 2023',
-      badge: 'CERTIFICATION',
-      imageUrl: '/images/education/cisco-cpp-essentials.png',
-      issuer: 'Cisco Networking Academy',
-    },
-  ];
+  const certs = PORTFOLIO_DATA.certifications;
 
   // Duplicated 4x for seamless infinite marquee loop
   const marqueeCerts = [...certs, ...certs, ...certs, ...certs];
 
   return (
-    <section id="experience" className="py-16 border-t border-[#1e2e4a] overflow-hidden">
+    <section id="education" className="py-16 border-t border-[#1e2e4a] overflow-hidden">
       <ScrollReveal>
         <div className="mb-8 space-y-2">
           <div className="flex items-center justify-between text-xs font-mono tracking-widest text-slate-400 uppercase">

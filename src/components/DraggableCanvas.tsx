@@ -5,7 +5,6 @@ import {
   PhoneCall,
   Folder,
   Terminal as TerminalIcon,
-  CheckCircle2,
   RotateCcw,
   Sparkles
 } from 'lucide-react';

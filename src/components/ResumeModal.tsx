@@ -38,53 +38,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const experienceItems = [
-    {
-      role: 'Network Support & ICT Operations (Attaché)',
-      company: 'Kenya Pipeline Company (KPC), Nakuru Station',
-      period: 'Attaché',
-      points: [
-        'Provided first-line network support and troubleshooting for the ICT department, contributing to a 3-month uninterrupted uptime record across critical pipeline operations systems.',
-        'Diagnosed and resolved over 15 LAN/WAN connectivity incidents, applying TCP/IP, DNS, DHCP, and IP addressing knowledge in a live enterprise environment.',
-        "Assisted in the configuration and maintenance of routers, switches, and network devices across KPC's Nakuru station infrastructure.",
-        'Supported real-time network performance monitoring, identifying and escalating faults to reduce average fault resolution time within the ICT team.',
-      ],
-    },
-    {
-      role: 'Project Manager',
-      company: 'KEMU Students Research Center, Meru, Kenya',
-      period: 'Academic Period',
-      points: [
-        'Led a team of 4 students, coordinating activities and delivering 3 academic projects on time within a 7-month period.',
-        'Managed end-to-end documentation and task delegation, improving team output consistency across concurrent projects.',
-        'Successfully incubated 2 student-led projects from ideation through to full maturity and stakeholder presentation.',
-      ],
-    },
-    {
-      role: 'Lead Full Stack Engineer & Founder',
-      company: 'Ascendancy Solutions, Nairobi, Kenya',
-      period: '2024 — Present',
-      points: [
-        'Architecting production React 19 & NestJS web applications, Safaricom Daraja M-Pesa STK Push pipelines, and RESTful microservices.',
-        'Delivering healthcare POS systems, sports logistics portals, and high-converting enterprise digital applications.',
-      ],
-    },
-  ];
-
-  const accomplishments = [
-    {
-      title: '🏆 1st Runner-Up @ National AI Hackathon',
-      description: 'Built PastLens — AI digital museum & cultural heritage archiving platform with WebGL artifacts & Gemini AI.',
-    },
-    {
-      title: '🛡️ Cisco Certified Security & Network Specialist',
-      description: 'Completed Cisco Ethical Hacker, Cisco Networking Essentials, and Cisco CPA Programming in C++ certifications.',
-    },
-    {
-      title: '🚀 Founder & Lead Developer @ Ascendancy Solutions',
-      description: 'Building enterprise full-stack healthcare POS, e-commerce monorepos, and speech AI integrations for clients.',
-    },
-  ];
+  const experienceItems = PORTFOLIO_DATA.resume.experience;
+  const accomplishments = PORTFOLIO_DATA.resume.accomplishments;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-[#070a13]/95 backdrop-blur-2xl text-slate-200">
@@ -136,7 +91,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               {PORTFOLIO_DATA.personal.name}
             </h1>
             <p className="text-xs font-mono text-slate-400">
-              Nairobi, Kenya · 0715 641 618
+              {PORTFOLIO_DATA.personal.location} · {PORTFOLIO_DATA.personal.phoneDisplay}
             </p>
             <div className="flex items-center justify-center gap-1.5 text-xs font-mono text-slate-400 pt-1">
               <span>{PORTFOLIO_DATA.personal.email}</span>
@@ -152,8 +107,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
           {/* Download Resume Button */}
           <a
-            href="/Hiram_Karomo_CV.pdf"
-            download="Hiram_Karomo_CV.pdf"
+            href={PORTFOLIO_DATA.resume.cvUrl}
+            download={PORTFOLIO_DATA.resume.cvFilename}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3 rounded-full bg-[#161d2f] hover:bg-[#1e273e] text-white font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 border border-slate-700 shadow-xl transition-all cursor-pointer"
@@ -176,7 +131,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 <MessageSquare size={13} className="fill-slate-950" /> W.app
               </a>
               <a
-                href="tel:0715641618"
+                href={`tel:${PORTFOLIO_DATA.personal.phoneHref}`}
                 className="flex-1 py-1.5 px-3 rounded-full bg-[#1e293b] text-slate-200 font-bold text-xs flex items-center justify-center gap-1 hover:bg-slate-700 transition-colors"
               >
                 <Phone size={13} /> Call
@@ -237,7 +192,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               PROFESSIONAL SUMMARY
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              IT professional with practical experience in ICT support, network operations and software engineering, with hands-on exposure gained at Kenya Pipeline Company and in software development environments. Skilled in application support and maintenance, Microsoft 365 administration, database support, network troubleshooting, and cybersecurity monitoring fundamentals.
+              {PORTFOLIO_DATA.resume.summary}
             </p>
           </div>
 

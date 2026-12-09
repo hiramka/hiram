@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Github, Linkedin, Instagram, Twitter, Clock } from 'lucide-react';
+import { Github, Linkedin, Instagram, Clock } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const Footer: React.FC = () => {
@@ -9,7 +9,7 @@ export const Footer: React.FC = () => {
     const updateTime = () => {
       const now = new Date();
       const nairobiTime = now.toLocaleTimeString('en-US', {
-        timeZone: 'Africa/Nairobi',
+        timeZone: PORTFOLIO_DATA.personal.timeZone,
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
@@ -28,7 +28,7 @@ export const Footer: React.FC = () => {
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Left info */}
         <div className="flex items-center gap-3">
-          <span className="font-bold text-white font-display">Hiram Karomo (Hiram)</span>
+          <span className="font-bold text-white font-display">{PORTFOLIO_DATA.personal.name}</span>
           <span>© {new Date().getFullYear()} — All rights reserved.</span>
         </div>
 

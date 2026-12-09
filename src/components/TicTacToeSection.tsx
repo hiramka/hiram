@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { RefreshCw, Trophy } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 
 export const TicTacToeSection: React.FC = () => {
   const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
@@ -99,14 +99,15 @@ export const TicTacToeSection: React.FC = () => {
       const aiIndex = getAIMove(nextBoard);
 
       if (aiIndex !== null && aiIndex !== undefined) {
-        nextBoard[aiIndex] = 'O';
-        setBoard(nextBoard);
+        const aiBoard = [...nextBoard];
+        aiBoard[aiIndex] = 'O';
+        setBoard(aiBoard);
 
-        const aiWin = calculateWinner(nextBoard);
+        const aiWin = calculateWinner(aiBoard);
         if (aiWin) {
           setWinner(aiWin);
           setScore((prev) => ({ ...prev, ai: prev.ai + 1 }));
-        } else if (nextBoard.every((cell) => cell !== null)) {
+        } else if (aiBoard.every((cell) => cell !== null)) {
           setWinner('DRAW');
           setScore((prev) => ({ ...prev, draws: prev.draws + 1 }));
         }
@@ -143,7 +144,7 @@ export const TicTacToeSection: React.FC = () => {
   };
 
   return (
-    <section id="writing" className="py-16 border-t border-[#1e2e4a] text-center">
+    <section id="playground" className="py-16 border-t border-[#1e2e4a] text-center">
       <div className="max-w-2xl mx-auto space-y-4">
         <div className="flex items-center justify-center gap-2 text-xs font-mono tracking-widest text-slate-400 uppercase">
           LET'S PLAY WITH ME

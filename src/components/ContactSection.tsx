@@ -68,7 +68,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContactMod
 
             {/* Call */}
             <a
-              href="tel:+254715641618"
+              href={`tel:${PORTFOLIO_DATA.personal.phoneHref}`}
               className="px-5 py-2.5 rounded-full text-slate-300 font-bold text-xs flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Phone size={16} /> Call

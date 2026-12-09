@@ -14,6 +14,7 @@ import { FloatingControls } from './components/FloatingControls';
 import { CustomCursor } from './components/CustomCursor';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Folder, X, ExternalLink } from 'lucide-react';
+import { PORTFOLIO_DATA } from './data/portfolioData';
 
 // Lazy load heavy interactive modal overlays for maximum initial page load speed
 const TerminalModal = lazy(() => import('./components/TerminalModal').then(m => ({ default: m.TerminalModal })));
@@ -45,11 +46,6 @@ export const App: React.FC = () => {
 
   const handleNavigate = (sectionId: string) => {
     setActiveSection(sectionId);
-    if (sectionId === 'contact') {
-      const el = document.getElementById('contact');
-      el?.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
     const el = document.getElementById(sectionId);
     el?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -71,7 +67,7 @@ export const App: React.FC = () => {
         />
 
         {/* Main Content Container */}
-        <main className="flex-1 ml-0 md:ml-24 px-3 sm:px-8 py-4 pb-24 md:pb-8 max-w-7xl w-full overflow-hidden">
+        <main className="flex-1 ml-0 md:ml-24 px-3 sm:px-8 py-4 pb-24 md:pb-8 max-w-7xl w-full overflow-x-clip">
           <Hero
             onOpenContact={() => setContactOpen(true)}
             onOpenMiniGame={() => setMiniGameOpen(true)}
@@ -143,26 +139,28 @@ export const App: React.FC = () => {
             </h3>
 
             <div className="space-y-3">
-              {[
-                { name: 'pastlens-v2.0/', desc: 'AI Digital Museum (1st Runner Up KeMU)', link: 'https://pastlens.vercel.app/' },
-                { name: 'sauti-ai-assistant/', desc: 'Swahili Voice Financial Assistant', link: 'https://sauti-ai-demo.vercel.app/' },
-                { name: 'devpulse-analytics/', desc: 'Engineering Velocity Insights', link: 'https://devpulse.vercel.app/' },
-              ].map((item, idx) => (
-                <div key={idx} className="p-3 rounded-xl bg-[#121a2d] border border-[#1e2e4a] flex items-center justify-between">
-                  <div>
-                    <div className="text-sm font-bold font-mono text-blue-400">{item.name}</div>
-                    <div className="text-xs text-slate-400">{item.desc}</div>
+              {PORTFOLIO_DATA.projects.map((project) => {
+                const targetUrl = project.liveUrl || project.githubUrl;
+                return (
+                  <div key={project.id} className="p-3 rounded-xl bg-[#121a2d] border border-[#1e2e4a] flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-sm font-bold font-mono text-blue-400">{project.folderSlug}</div>
+                      <div className="text-xs text-slate-400">{project.tagline}</div>
+                    </div>
+                    {targetUrl && (
+                      <a
+                        href={targetUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-500 transition-colors shrink-0"
+                        title={project.liveUrl ? 'Open Live Demo' : 'Open GitHub Repository'}
+                      >
+                        <ExternalLink size={14} />
+                      </a>
+                    )}
                   </div>
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-blue-600 text-white hover:bg-blue-500 transition-colors"
-                  >
-                    <ExternalLink size={14} />
-                  </a>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

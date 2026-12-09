@@ -65,7 +65,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           </a>
 
           <a
-            href="tel:+254715641618"
+            href={`tel:${PORTFOLIO_DATA.personal.phoneHref}`}
             className="p-3 rounded-xl bg-[#121a2d] border border-[#223252] text-blue-400 text-xs font-bold font-mono flex items-center justify-center gap-1.5 hover:border-blue-500 transition-colors"
           >
             <Phone size={16} /> Call

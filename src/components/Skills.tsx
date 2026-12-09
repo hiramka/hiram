@@ -1,35 +1,17 @@
 import React from 'react';
-import { Code, Server, Database, Cpu, Sparkles } from 'lucide-react';
+import { Code, Server, Database, Sparkles } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 import { TiltCard } from './TiltCard';
+import { PORTFOLIO_DATA, SkillCategoryItem } from '../data/portfolioData';
+
+const CATEGORY_ICONS: Record<SkillCategoryItem['id'], typeof Code> = {
+  frontend: Code,
+  backend: Server,
+  infrastructure: Database,
+};
 
 export const Skills: React.FC = () => {
-  const skillCategories = [
-    {
-      title: 'Frontend & UI Engineering',
-      icon: Code,
-      color: 'text-blue-400',
-      bgColor: 'bg-blue-500/10',
-      borderColor: 'border-blue-500/30',
-      skills: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'WebGL', 'Zustand', 'HTML5/CSS3', 'Responsive Design', 'PWA'],
-    },
-    {
-      title: 'Backend & AI Systems',
-      icon: Server,
-      color: 'text-emerald-400',
-      bgColor: 'bg-emerald-500/10',
-      borderColor: 'border-emerald-500/30',
-      skills: ['Node.js', 'Express', 'Python', 'FastAPI', 'Google Gemini API', 'OpenAI Whisper', 'RESTful APIs', 'WebSockets', 'JWT Auth'],
-    },
-    {
-      title: 'Databases & Infrastructure',
-      icon: Database,
-      color: 'text-purple-400',
-      bgColor: 'bg-purple-500/10',
-      borderColor: 'border-purple-500/30',
-      skills: ['PostgreSQL', 'MongoDB', 'Prisma ORM', 'Redis', 'Docker', 'Vercel', 'Git & GitHub', 'Linux / Bash', 'Cloudinary'],
-    },
-  ];
+  const skillCategories = PORTFOLIO_DATA.skillCategories;
 
   return (
     <section id="skills" className="py-16 border-t border-[#1e2e4a]">
@@ -50,7 +32,7 @@ export const Skills: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-container">
         {skillCategories.map((cat, idx) => {
-          const Icon = cat.icon;
+          const Icon = CATEGORY_ICONS[cat.id];
           return (
             <ScrollReveal key={idx} delay={idx * 100}>
               <TiltCard maxTilt={5}>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Users, Code, Presentation, Sparkles, Terminal, Flame, BookOpen } from 'lucide-react';
+import { Users, Code, Sparkles, Terminal, Flame, BookOpen } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 
 export const CommunityImpact: React.FC = () => {

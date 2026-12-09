@@ -9,8 +9,6 @@ import {
   Phone, 
   FileText,
   ChevronLeft,
-  ChevronRight,
-  PanelLeftClose,
   PanelLeftOpen
 } from 'lucide-react';
 
