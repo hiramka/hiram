@@ -82,7 +82,7 @@ export interface AccomplishmentItem {
 
 export interface ResumeData {
   summary: string;
-  cvUrl: string;
+  cvUrl?: string;
   cvFilename: string;
   experience: ExperienceItem[];
   accomplishments: AccomplishmentItem[];
@@ -327,7 +327,6 @@ export const PORTFOLIO_DATA: {
   resume: {
     summary:
       'IT professional with practical experience in ICT support, network operations and software engineering, with hands-on exposure gained at Kenya Pipeline Company and in software development environments. Skilled in application support and maintenance, Microsoft 365 administration, database support, network troubleshooting, and cybersecurity monitoring fundamentals.',
-    cvUrl: '/Hiram_Karomo_CV.pdf',
     cvFilename: 'Hiram_Karomo_CV.pdf',
     experience: [
       {

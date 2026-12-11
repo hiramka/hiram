@@ -6,10 +6,16 @@ import { MagneticButton } from './MagneticButton';
 import { StickyStackCard } from './StickyStackCard';
 import { CaseStudyModal } from './CaseStudyModal';
 import { PORTFOLIO_DATA, ProjectItem } from '../data/portfolioData';
+import { trackEvent } from '../utils/analytics';
 
 export const Projects: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<string>('0 → 1');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  const openCaseStudy = (project: ProjectItem) => {
+    trackEvent('case_study_open', { projectId: project.id });
+    setSelectedProject(project);
+  };
 
   const projects = PORTFOLIO_DATA.projects;
 
@@ -61,9 +67,11 @@ export const Projects: React.FC = () => {
               <div className="project-card-interactive rounded-3xl bg-[#141d33] border border-[#202f4d] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 shadow-2xl backdrop-blur-xl">
                 
                 {/* Left Preview Banner */}
-                <div
-                  onClick={() => setSelectedProject(project)}
-                  className="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#0d1424] border border-[#1e2d4a] min-h-[300px] flex items-center justify-center cursor-pointer group"
+                <button
+                  type="button"
+                  onClick={() => openCaseStudy(project)}
+                  aria-label={`View case study for ${project.title}`}
+                  className="lg:col-span-6 relative rounded-2xl overflow-hidden bg-[#0d1424] border border-[#1e2d4a] min-h-[300px] w-full flex items-center justify-center cursor-pointer group text-left p-0"
                 >
                   <img
                     src={project.imageUrl}
@@ -75,14 +83,14 @@ export const Projects: React.FC = () => {
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-md text-xs font-mono font-bold bg-slate-950/80 text-white backdrop-blur-md border border-slate-700">
                     {project.year}
                   </span>
-                  
+
                   {/* Hover Overlay Hint */}
                   <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <span className="px-4 py-2 rounded-full bg-blue-600 text-white font-mono text-xs font-bold shadow-xl flex items-center gap-1.5">
                       <Layers size={14} /> VIEW CASE STUDY
                     </span>
                   </div>
-                </div>
+                </button>
 
                 {/* Right Details Column */}
                 <div className="lg:col-span-6 flex flex-col justify-between space-y-6">
@@ -117,11 +125,14 @@ export const Projects: React.FC = () => {
                       </div>
                     </div>
 
-                    <h3
-                      onClick={() => setSelectedProject(project)}
-                      className="text-3xl font-bold font-display text-white hover:text-blue-400 transition-colors cursor-pointer"
-                    >
-                      {project.title}
+                    <h3 className="text-3xl font-bold font-display text-white">
+                      <button
+                        type="button"
+                        onClick={() => openCaseStudy(project)}
+                        className="text-left hover:text-blue-400 transition-colors cursor-pointer bg-transparent border-0 p-0"
+                      >
+                        {project.title}
+                      </button>
                     </h3>
 
                     <p className="text-sm text-slate-300 leading-relaxed font-medium">
@@ -154,10 +165,11 @@ export const Projects: React.FC = () => {
                   {/* Case Study Trigger Button */}
                   <div className="pt-2 border-t border-[#1e2d4a]/60">
                     <button
-                      onClick={() => setSelectedProject(project)}
+                      type="button"
+                      onClick={() => openCaseStudy(project)}
                       className="px-5 py-2.5 rounded-full bg-[#121b2d] hover:bg-[#18243c] text-blue-400 border border-[#203152] text-xs font-mono font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                     >
-                      <Layers size={14} /> EXPLORE CASE STUDY & ARCHITECTURE →
+                      <Layers size={14} /> EXPLORE CASE STUDY &amp; ARCHITECTURE →
                     </button>
                   </div>
                 </div>

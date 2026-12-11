@@ -1,35 +1,11 @@
 import React from 'react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export const AboutTech: React.FC<{ onOpenCerts: () => void }> = ({ onOpenCerts }) => {
-  const col1 = [
-    { name: 'JAVASCRIPT', color: 'text-yellow-400', badge: 'JS' },
-    { name: 'NODE.JS', color: 'text-emerald-500', badge: '⬢' },
-    { name: 'MYSQL', color: 'text-blue-400', badge: '🐬' },
-    { name: 'PRISMA', color: 'text-[#5a67d8]', badge: '◬' },
-    { name: 'GIT', color: 'text-orange-500', badge: '⌥' },
-    { name: 'LARAVEL', color: 'text-red-500', badge: 'L' },
-    { name: 'REACT', color: 'text-cyan-400', badge: '⚛' },
-  ];
-
-  const col2 = [
-    { name: 'THREE.JS', color: 'text-white', badge: '3D' },
-    { name: 'NEXT.JS', color: 'text-white', badge: 'N' },
-    { name: 'TYPESCRIPT', color: 'text-blue-500', badge: 'TS' },
-    { name: 'DJANGO', color: 'text-emerald-600', badge: 'dj' },
-    { name: 'POSTGRES', color: 'text-blue-400', badge: '🐘' },
-    { name: 'TENSORFLOW', color: 'text-orange-400', badge: '⚙' },
-    { name: 'GITHUB', color: 'text-slate-200', badge: '🐙' },
-  ];
-
-  const col3 = [
-    { name: 'TAILWIND', color: 'text-sky-400', badge: '≈' },
-    { name: 'MONGODB', color: 'text-emerald-400', badge: '🍃' },
-    { name: 'HTML5', color: 'text-orange-600', badge: '5' },
-    { name: 'PHP', color: 'text-indigo-400', badge: 'ele' },
-    { name: 'C++', color: 'text-blue-500', badge: 'C++' },
-    { name: 'PYTHON', color: 'text-blue-400', badge: '🐍' },
-    { name: 'GOLANG', color: 'text-cyan-400', badge: 'Go' },
-  ];
+  const technologies = PORTFOLIO_DATA.technologies;
+  const col1 = technologies.filter((_, idx) => idx % 3 === 0);
+  const col2 = technologies.filter((_, idx) => idx % 3 === 1);
+  const col3 = technologies.filter((_, idx) => idx % 3 === 2);
 
   // Tripled lists for seamless 33.333% looping
   const marqueeCol1 = [...col1, ...col1, ...col1];
@@ -62,10 +38,11 @@ export const AboutTech: React.FC<{ onOpenCerts: () => void }> = ({ onOpenCerts }
               MORE ABOUT ME
             </a>
             <button
+              type="button"
               onClick={onOpenCerts}
               className="px-6 py-3 rounded-full bg-[#10172a] border border-[#223252] text-white font-bold text-xs shadow-lg hover:bg-[#16223d] transition-transform hover:scale-105 cursor-pointer"
             >
-              EDUCATION & CERTS
+              EDUCATION &amp; CERTS
             </button>
           </div>
         </div>
@@ -80,7 +57,6 @@ export const AboutTech: React.FC<{ onOpenCerts: () => void }> = ({ onOpenCerts }
           {/* Marquee Wrapper with Top/Bottom Gradient Mask */}
           <div className="h-[430px] overflow-hidden mask-gradient-y rounded-2xl bg-[#0a1120]/70 border border-[#1e2e4a] p-3 backdrop-blur-xl relative">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 h-full">
-              
               {/* Column 1: Scrolls UP ↑ */}
               <div className="overflow-hidden">
                 <div className="animate-marquee-up">
@@ -137,7 +113,6 @@ export const AboutTech: React.FC<{ onOpenCerts: () => void }> = ({ onOpenCerts }
                   ))}
                 </div>
               </div>
-
             </div>
           </div>
         </div>

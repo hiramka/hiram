@@ -3,6 +3,7 @@ import { X, Terminal as TerminalIcon } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { web3Socket } from '../utils/web3Socket';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useDialogModal } from '../hooks/useDialogModal';
 
 interface TerminalModalProps {
   isOpen: boolean;
@@ -33,6 +34,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose })
 
   const [matrixMode, setMatrixMode] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useDialogModal(isOpen, onClose);
 
   useEffect(() => {
     if (isOpen) {
@@ -203,22 +205,47 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose })
   };
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content overflow-hidden border border-slate-700 bg-slate-950 text-slate-100 shadow-2xl">
+    <div
+      className="modal-overlay"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="terminal-modal-title"
+        tabIndex={-1}
+        className="modal-content terminal-window overflow-hidden border border-slate-700 bg-slate-950 text-slate-100 shadow-2xl outline-none"
+      >
         {/* Header */}
         <div className="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex gap-1.5">
-              <span className="w-3 h-3 rounded-full bg-red-500 inline-block cursor-pointer" onClick={onClose} />
+              <button
+                type="button"
+                aria-label="Close terminal"
+                className="w-3 h-3 rounded-full bg-red-500 inline-block cursor-pointer"
+                onClick={onClose}
+              />
               <span className="w-3 h-3 rounded-full bg-yellow-500 inline-block" />
               <span className="w-3 h-3 rounded-full bg-green-500 inline-block" />
             </div>
-            <span className="text-xs font-mono text-slate-400 flex items-center gap-1.5 ml-2">
+            <span
+              id="terminal-modal-title"
+              className="text-xs font-mono text-slate-400 flex items-center gap-1.5 ml-2"
+            >
               <TerminalIcon size={14} className="text-emerald-400" /> {personal.handle}@dev-machine:~
             </span>
           </div>
 
-          <button onClick={onClose} className="text-slate-400 hover:text-white transition-colors cursor-pointer">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close terminal"
+            className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+          >
             <X size={18} />
           </button>
         </div>

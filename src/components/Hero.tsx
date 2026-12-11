@@ -99,7 +99,7 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   const handlePointerDown = (id: string, e: React.PointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('button, a')) return;
+    if ((e.target as HTMLElement).closest('[data-no-drag="true"]')) return;
     setActiveDrag(id);
     didDragRef.current = false;
     pointerOriginRef.current = { x: e.clientX, y: e.clientY };
@@ -251,13 +251,13 @@ export const Hero: React.FC<HeroProps> = ({
               • {PORTFOLIO_DATA.personal.eyebrow}
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight">
-              I turn ideas into{' '}
+              {PORTFOLIO_DATA.personal.headlinePrefix}
               <span className="font-serif italic bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent">
-                clear custom direction
+                {PORTFOLIO_DATA.personal.headlineAccent1}
               </span>
               <br />
-              & ship software that{' '}
-              <span className="text-[#ff5533]">sells & converts.</span>
+              {PORTFOLIO_DATA.personal.headlineMiddle}
+              <span className="text-[#ff5533]">{PORTFOLIO_DATA.personal.headlineAccent2}</span>
             </h1>
 
             {/* Action Buttons Below Headline */}
@@ -356,13 +356,17 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('coffee', e)}
           onPointerMove={(e) => handlePointerMove('coffee', e)}
           onPointerUp={(e) => handlePointerUp('coffee', e)}
-          onClick={() => runIfNotDragged(() => {
-            soundFx.playCoffeeSip();
-            import('canvas-confetti').then((m) => m.default({ particleCount: 40, spread: 50, origin: { x: 0.2, y: 0.2 } }));
-          })}
-          title="Click for coffee ☕"
         >
-          <div className="animate-float-slow">
+          <button
+            type="button"
+            onClick={() => runIfNotDragged(() => {
+              soundFx.playCoffeeSip();
+              void import('canvas-confetti').then((m) => m.default({ particleCount: 40, spread: 50, origin: { x: 0.2, y: 0.2 } }));
+            })}
+            aria-label="Sip coffee"
+            title="Click for coffee ☕"
+            className="animate-float-slow bg-transparent border-0 p-0 cursor-pointer"
+          >
             <div className="relative w-16 h-20 mx-auto flex items-center justify-center filter drop-shadow-2xl hover:scale-110 transition-transform cursor-grab active:cursor-grabbing">
               <img
                 src="/images/coffee1.png"
@@ -373,7 +377,7 @@ export const Hero: React.FC<HeroProps> = ({
             <span className="px-2.5 py-0.5 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 inline-block mt-1">
               Move me around
             </span>
-          </div>
+          </button>
         </div>
 
         {/* 2. Official Profile Card Widget */}
@@ -410,15 +414,19 @@ export const Hero: React.FC<HeroProps> = ({
 
             <div className="flex items-center justify-center gap-2 pt-1">
               <button
+                type="button"
+                data-no-drag="true"
                 onClick={onOpenContact}
                 className="btn-tactile px-5 py-2.5 rounded-full bg-white text-slate-950 font-bold text-xs shadow-lg flex items-center gap-1 cursor-pointer"
               >
                 LET'S TALK <ArrowUpRight size={14} className="arrow-icon" />
               </button>
               <a
+                data-no-drag="true"
                 href={`https://wa.me/${PORTFOLIO_DATA.personal.whatsappNumber}?text=${encodeURIComponent(PORTFOLIO_DATA.personal.whatsappMessage)}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="WhatsApp Direct"
                 className="btn-tactile w-9 h-9 rounded-full bg-white/90 text-slate-950 flex items-center justify-center shadow-lg"
                 title="WhatsApp Direct"
               >
@@ -462,13 +470,17 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('lamp', e)}
           onPointerMove={(e) => handlePointerMove('lamp', e)}
           onPointerUp={(e) => handlePointerUp('lamp', e)}
-          onClick={() => runIfNotDragged(() => {
-            soundFx.playLampSwitch();
-            onToggleTheme?.();
-          })}
-          title={darkMode ? "Switch to Light Mode 💡" : "Switch to Dark Mode 🌙"}
         >
-          <div className="animate-float-reverse">
+          <button
+            type="button"
+            onClick={() => runIfNotDragged(() => {
+              soundFx.playLampSwitch();
+              onToggleTheme?.();
+            })}
+            aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            title={darkMode ? 'Switch to Light Mode 💡' : 'Switch to Dark Mode 🌙'}
+            className="animate-float-reverse bg-transparent border-0 p-0 cursor-pointer"
+          >
             <div className="relative group cursor-pointer inline-block">
               {darkMode && (
                 <div className="absolute -inset-8 bg-yellow-400/30 rounded-full blur-2xl pointer-events-none" />
@@ -476,16 +488,16 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="/images/bluelamp1.png"
                 alt="Desk Lamp"
-                className={`w-[104px] h-[104px] object-contain filter drop-shadow-2xl transition-all ${darkMode ? 'brightness-125 scale-105' : 'brightness-90 opacity-80'}`}
+                className={`w-[104px] h-[104px] object-contain filter drop-shadow-2xl transition-all pointer-events-none ${darkMode ? 'brightness-125 scale-105' : 'brightness-90 opacity-80'}`}
               />
             </div>
             <span className="px-3 py-1 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 block w-max mx-auto mt-1 cursor-pointer hover:border-yellow-400 transition-colors">
               Switch the mood
             </span>
-          </div>
+          </button>
         </div>
 
-        {/* 5. Vintage Phone (Hotline / Contact Page Link) */}
+        {/* 5. Vintage Phone (Hotline / Contact Modal) */}
         <div
           className="draggable-item text-center z-30"
           style={{
@@ -494,33 +506,35 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('phone', e)}
           onPointerMove={(e) => handlePointerMove('phone', e)}
           onPointerUp={(e) => handlePointerUp('phone', e)}
-          onClick={() => runIfNotDragged(() => {
-            soundFx.playPhoneRing();
-            setPhoneRinging(true);
-            onOpenContact();
-            const el = document.getElementById('contact');
-            el?.scrollIntoView({ behavior: 'smooth' });
-            setTimeout(() => setPhoneRinging(false), 2000);
-          })}
-          title="Click to open Contact 📞"
         >
-          <div className="animate-float-slow">
+          <button
+            type="button"
+            onClick={() => runIfNotDragged(() => {
+              soundFx.playPhoneRing();
+              setPhoneRinging(true);
+              onOpenContact();
+              setTimeout(() => setPhoneRinging(false), 2000);
+            })}
+            aria-label="Open contact dialog"
+            title="Click to open Contact 📞"
+            className="animate-float-slow bg-transparent border-0 p-0 cursor-pointer"
+          >
             <div className="relative inline-block cursor-pointer">
               <div className={`${phoneRinging ? 'animate-bounce' : 'hover:scale-110 transition-transform'}`}>
                 <img
                   src="/images/blue_phone.png"
                   alt="Retro Phone"
-                  className="w-[88px] h-[88px] object-contain filter drop-shadow-2xl"
+                  className="w-[88px] h-[88px] object-contain filter drop-shadow-2xl pointer-events-none"
                 />
               </div>
             </div>
             <span className="px-3 py-1 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 block w-max mx-auto mt-1">
               Get in touch
             </span>
-          </div>
+          </button>
         </div>
 
-        {/* 6. Blue Tech Stack Folder / Envelope */}
+        {/* 6. Blue Shipped Projects Folder */}
         <div
           className="draggable-item text-center z-30"
           style={{
@@ -529,24 +543,26 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('folder', e)}
           onPointerMove={(e) => handlePointerMove('folder', e)}
           onPointerUp={(e) => handlePointerUp('folder', e)}
-          onClick={() => runIfNotDragged(() => {
-            soundFx.playFolderOpen();
-            onOpenFolder();
-            const el = document.getElementById('skills');
-            el?.scrollIntoView({ behavior: 'smooth' });
-          })}
-          title="Click to open Tech Stack 📁"
         >
-          <div className="animate-float-medium">
+          <button
+            type="button"
+            onClick={() => runIfNotDragged(() => {
+              soundFx.playFolderOpen();
+              onOpenFolder();
+            })}
+            aria-label="Open shipped projects directory"
+            title="Click to open Shipped Projects 📁"
+            className="animate-float-medium bg-transparent border-0 p-0 cursor-pointer"
+          >
             <div className="cursor-pointer hover:scale-110 transition-transform inline-block">
               <div className="w-20 h-16 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-400 border-2 border-sky-300 shadow-xl shadow-sky-500/30 flex items-center justify-center">
                 <Folder size={32} className="text-white fill-white/80" />
               </div>
             </div>
             <span className="px-3 py-1 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 block w-max mx-auto mt-2">
-              My Tech Stack
+              Shipped Projects
             </span>
-          </div>
+          </button>
         </div>
 
         {/* 7. Interactive Terminal Window */}
@@ -558,38 +574,44 @@ export const Hero: React.FC<HeroProps> = ({
           onPointerDown={(e) => handlePointerDown('terminal', e)}
           onPointerMove={(e) => handlePointerMove('terminal', e)}
           onPointerUp={(e) => handlePointerUp('terminal', e)}
-          onClick={() => runIfNotDragged(() => {
-            soundFx.playTerminalClack();
-            onOpenTerminal();
-          })}
         >
-          <div className="relative w-[280px] p-4 rounded-2xl bg-[#e0f2fe]/95 border border-sky-300 shadow-2xl font-mono text-xs cursor-pointer space-y-2 hover:border-sky-400 transition-colors text-left">
-            <div className="flex items-center justify-between border-b border-sky-200 pb-2">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-green-500 inline-block" />
+          <button
+            type="button"
+            onClick={() => runIfNotDragged(() => {
+              soundFx.playTerminalClack();
+              onOpenTerminal();
+            })}
+            aria-label="Open interactive terminal"
+            className="bg-transparent border-0 p-0 text-center cursor-pointer"
+          >
+            <div className="relative w-[280px] p-4 rounded-2xl bg-[#e0f2fe]/95 border border-sky-300 shadow-2xl font-mono text-xs cursor-pointer space-y-2 hover:border-sky-400 transition-colors text-left">
+              <div className="flex items-center justify-between border-b border-sky-200 pb-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500 inline-block" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500 inline-block" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-500 inline-block" />
+                </div>
+                <span className="text-[11px] text-sky-800 font-bold">{PORTFOLIO_DATA.personal.name.split(' ')[0]} ~ zsh</span>
               </div>
-              <span className="text-[11px] text-sky-800 font-bold">{PORTFOLIO_DATA.personal.name.split(' ')[0]} ~ zsh</span>
-            </div>
 
-            <div className="space-y-1.5 text-[11px]">
-              <div>
-                <span className="text-blue-600 font-bold">~ $ who_am_i</span>
-                <p className="text-slate-800 font-medium pl-2">
-                  {PORTFOLIO_DATA.personal.title} · {PORTFOLIO_DATA.personal.location} · {PORTFOLIO_DATA.personal.yearsOfExperience}
-                </p>
+              <div className="space-y-1.5 text-[11px]">
+                <div>
+                  <span className="text-blue-600 font-bold">~ $ who_am_i</span>
+                  <p className="text-slate-800 font-medium pl-2">
+                    {PORTFOLIO_DATA.personal.title} · {PORTFOLIO_DATA.personal.location} · {PORTFOLIO_DATA.personal.yearsOfExperience}
+                  </p>
+                </div>
+                <div>
+                  <span className="text-blue-600 font-bold">~ $ focus</span>
+                  <p className="text-slate-800 font-medium pl-2">{PORTFOLIO_DATA.personal.focus}</p>
+                </div>
+                <div className="text-blue-600 font-bold animate-pulse">~ $ _</div>
               </div>
-              <div>
-                <span className="text-blue-600 font-bold">~ $ focus</span>
-                <p className="text-slate-800 font-medium pl-2">{PORTFOLIO_DATA.personal.focus}</p>
-              </div>
-              <div className="text-blue-600 font-bold animate-pulse">~ $ _</div>
             </div>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 inline-block mt-2">
-            Move me around
-          </span>
+            <span className="px-3 py-1 rounded-full bg-[#0d1424] text-white text-[10px] font-mono font-bold shadow-xl border border-slate-700/80 inline-block mt-2">
+              Move me around
+            </span>
+          </button>
         </div>
 
         {/* Center Main Editorial Headline */}
@@ -599,19 +621,13 @@ export const Hero: React.FC<HeroProps> = ({
           </p>
 
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white leading-[1.18] tracking-tight">
-            I turn ideas into{' '}
+            {PORTFOLIO_DATA.personal.headlinePrefix}
             <span className="font-serif italic bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 bg-clip-text text-transparent">
-              clear custom
+              {PORTFOLIO_DATA.personal.headlineAccent1}
             </span>
             <br />
-            direction
-            <br />
-            & ship with cross-functional
-            <br />
-            teams software that
-            <br />
-            <span className="text-[#ff5533] font-extrabold block">sells.</span>
-            <span className="text-[#ff5533] font-extrabold block opacity-60 text-2xl sm:text-4xl -mt-1">converts.</span>
+            {PORTFOLIO_DATA.personal.headlineMiddle}
+            <span className="text-[#ff5533] font-extrabold block">{PORTFOLIO_DATA.personal.headlineAccent2}</span>
           </h1>
 
           {/* Action Buttons Below Headline */}

@@ -1,5 +1,62 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { RefreshCw } from 'lucide-react';
+
+const WINNING_LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+  [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
+  [0, 4, 8], [2, 4, 6],            // diagonals
+];
+
+function calculateWinner(squares: (string | null)[]) {
+  for (const [a, b, c] of WINNING_LINES) {
+    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
+      return squares[a];
+    }
+  }
+  return null;
+}
+
+// Calibrated AI Move Engine (~45% Win Rate against humans)
+function getAIMove(currentBoard: (string | null)[]): number | null {
+  const findCompleting = (mark: 'X' | 'O') => {
+    for (const [a, b, c] of WINNING_LINES) {
+      const vals = [currentBoard[a], currentBoard[b], currentBoard[c]];
+      if (vals.filter((v) => v === mark).length === 2 && vals.includes(null)) {
+        return [a, b, c].find((idx) => currentBoard[idx] === null) ?? null;
+      }
+    }
+    return null;
+  };
+
+  // 1. Immediate Win: AI always takes a completing winning move (100%)
+  const winMove = findCompleting('O');
+  if (winMove !== null) return winMove;
+
+  // 2. High-rate Block: 82% chance AI blocks the player's 3-in-a-row
+  const blockMove = findCompleting('X');
+  if (blockMove !== null && Math.random() < 0.82) {
+    return blockMove;
+  }
+
+  // 3. Center Control (75% probability if available)
+  if (currentBoard[4] === null && Math.random() < 0.75) {
+    return 4;
+  }
+
+  // 4. Corner Control for forks & diagonal attacks (70% probability)
+  const corners = [0, 2, 6, 8].filter((idx) => currentBoard[idx] === null);
+  if (corners.length > 0 && Math.random() < 0.7) {
+    return corners[Math.floor(Math.random() * corners.length)];
+  }
+
+  // 5. Random fallback from remaining empty tiles
+  const empty = currentBoard
+    .map((val, idx) => (val === null ? idx : null))
+    .filter((val): val is number => val !== null);
+
+  if (empty.length === 0) return null;
+  return empty[Math.floor(Math.random() * empty.length)];
+}
 
 export const TicTacToeSection: React.FC = () => {
   const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
@@ -7,68 +64,18 @@ export const TicTacToeSection: React.FC = () => {
   const [winner, setWinner] = useState<string | null>(null);
   const [starter, setStarter] = useState<'X' | 'O'>('X');
   const [score, setScore] = useState({ human: 0, ai: 0, draws: 0 });
+  const aiTimerRef = useRef<number | null>(null);
 
-  const calculateWinner = (squares: (string | null)[]) => {
-    const lines = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
-      [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
-      [0, 4, 8], [2, 4, 6]            // diagonals
-    ];
-    for (let i = 0; i < lines.length; i++) {
-      const [a, b, c] = lines[i];
-      if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-        return squares[a];
-      }
+  const clearAiTimer = () => {
+    if (aiTimerRef.current !== null) {
+      window.clearTimeout(aiTimerRef.current);
+      aiTimerRef.current = null;
     }
-    return null;
   };
 
-  // Calibrated AI Move Engine (~45% Win Rate against humans)
-  const getAIMove = (currentBoard: (string | null)[]): number => {
-    const lines = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8],
-      [0, 3, 6], [1, 4, 7], [2, 5, 8],
-      [0, 4, 8], [2, 4, 6]
-    ];
-
-    const findCompleting = (mark: 'X' | 'O') => {
-      for (const [a, b, c] of lines) {
-        const vals = [currentBoard[a], currentBoard[b], currentBoard[c]];
-        if (vals.filter((v) => v === mark).length === 2 && vals.includes(null)) {
-          return [a, b, c].find((idx) => currentBoard[idx] === null);
-        }
-      }
-      return null;
-    };
-
-    // 1. Immediate Win: AI always takes a completing winning move (100%)
-    const winMove = findCompleting('O');
-    if (winMove !== null && winMove !== undefined) return winMove;
-
-    // 2. High-rate Block: 82% chance AI blocks the player's 3-in-a-row
-    const blockMove = findCompleting('X');
-    if (blockMove !== null && blockMove !== undefined && Math.random() < 0.82) {
-      return blockMove;
-    }
-
-    // 3. Center Control (75% probability if available)
-    if (currentBoard[4] === null && Math.random() < 0.75) {
-      return 4;
-    }
-
-    // 4. Corner Control for forks & diagonal attacks (70% probability)
-    const corners = [0, 2, 6, 8].filter((idx) => currentBoard[idx] === null);
-    if (corners.length > 0 && Math.random() < 0.70) {
-      return corners[Math.floor(Math.random() * corners.length)];
-    }
-
-    // 5. Random fallback from remaining empty tiles
-    const empty = currentBoard
-      .map((val, idx) => (val === null ? idx : null))
-      .filter((val) => val !== null) as number[];
-
-    return empty[Math.floor(Math.random() * empty.length)];
-  };
+  useEffect(() => {
+    return () => clearAiTimer();
+  }, []);
 
   const handleCellClick = (index: number) => {
     if (board[index] || winner || !isXNext) return;
@@ -81,7 +88,7 @@ export const TicTacToeSection: React.FC = () => {
     if (win) {
       setWinner(win);
       setScore((prev) => ({ ...prev, human: prev.human + 1 }));
-      import('canvas-confetti').then((m) =>
+      void import('canvas-confetti').then((m) =>
         m.default({ particleCount: 100, spread: 70, origin: { y: 0.6 } })
       );
       return;
@@ -95,10 +102,12 @@ export const TicTacToeSection: React.FC = () => {
 
     // AI turn (O)
     setIsXNext(false);
-    setTimeout(() => {
+    clearAiTimer();
+    aiTimerRef.current = window.setTimeout(() => {
+      aiTimerRef.current = null;
       const aiIndex = getAIMove(nextBoard);
 
-      if (aiIndex !== null && aiIndex !== undefined) {
+      if (aiIndex !== null) {
         const aiBoard = [...nextBoard];
         aiBoard[aiIndex] = 'O';
         setBoard(aiBoard);
@@ -117,6 +126,7 @@ export const TicTacToeSection: React.FC = () => {
   };
 
   const resetGame = () => {
+    clearAiTimer();
     const nextStarter = starter === 'X' ? 'O' : 'X';
     setStarter(nextStarter);
     setWinner(null);
@@ -127,7 +137,8 @@ export const TicTacToeSection: React.FC = () => {
       // AI starts this round
       setIsXNext(false);
       setBoard(emptyBoard);
-      setTimeout(() => {
+      aiTimerRef.current = window.setTimeout(() => {
+        aiTimerRef.current = null;
         // AI chooses center or corner on turn 1
         const initialMoves = [4, 0, 2, 6, 8];
         const firstMove = initialMoves[Math.floor(Math.random() * initialMoves.length)];
@@ -190,8 +201,11 @@ export const TicTacToeSection: React.FC = () => {
             {board.map((cell, idx) => (
               <button
                 key={idx}
+                type="button"
+                disabled={Boolean(cell || winner || !isXNext)}
                 onClick={() => handleCellClick(idx)}
-                className="flex items-center justify-center text-4xl font-bold font-mono transition-colors hover:bg-blue-500/10 cursor-pointer"
+                aria-label={`Row ${Math.floor(idx / 3) + 1} column ${(idx % 3) + 1}: ${cell ?? 'empty'}`}
+                className="flex items-center justify-center text-4xl font-bold font-mono transition-colors hover:bg-blue-500/10 cursor-pointer disabled:cursor-default"
               >
                 <span className={cell === 'X' ? 'text-blue-400' : 'text-emerald-400'}>
                   {cell}
@@ -204,6 +218,7 @@ export const TicTacToeSection: React.FC = () => {
         {/* Action Controls */}
         <div className="flex items-center justify-center gap-3">
           <button
+            type="button"
             onClick={resetGame}
             className="px-5 py-2.5 rounded-full bg-[#121a2d] border border-[#1e2e4a] text-slate-300 hover:text-white hover:border-blue-500 transition-all cursor-pointer shadow-lg inline-flex items-center gap-2 text-xs font-mono font-bold btn-tactile"
             title="Reset Game and alternate starter"

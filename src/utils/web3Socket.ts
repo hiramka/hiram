@@ -45,7 +45,30 @@ class Web3SocketManager {
 
     return () => {
       this.listeners.delete(listener);
+      if (this.listeners.size === 0) {
+        this.disconnect();
+      }
     };
+  }
+
+  public disconnect() {
+    this.clearTimers();
+    this.isConnecting = false;
+    if (this.ws) {
+      const socket = this.ws;
+      this.ws = null;
+      try {
+        socket.onopen = null;
+        socket.onmessage = null;
+        socket.onerror = null;
+        socket.onclose = null;
+        socket.close();
+      } catch {
+        // Ignore close errors during cleanup
+      }
+    }
+    this.data.status = 'offline';
+    this.data.latencyMs = null;
   }
 
   private notify(force = false) {

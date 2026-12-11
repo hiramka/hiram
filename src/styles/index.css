@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ----------------------------------------------------
    ANIMATION & INTERACTION DESIGN SYSTEM (Master Spec)
@@ -23,6 +24,16 @@
   --text-muted: #64748b;
   --accent-blue: #3b82f6;
   --accent-cyan: #38bdf8;
+}
+
+.light {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --border-color: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
 }
 
 body {
@@ -448,28 +459,59 @@ body {
 /* Cards & Section Container Overrides in Light Mode */
 .light .bg-\[\#0d1424\],
 .light .bg-\[\#070a13\],
+.light .bg-\[\#070a13\]\/95,
+.light .bg-\[\#070a13\]\/90,
+.light .bg-\[\#0a0f1d\]\/50,
+.light .bg-\[\#0a1120\]\/70,
+.light .bg-\[\#0c1425\],
+.light .bg-\[\#0d1526\],
+.light .bg-\[\#0d1526\]\/95,
 .light .bg-\[\#0f172a\],
 .light .bg-\[\#141d33\],
 .light .bg-\[\#121a2d\],
+.light .bg-\[\#12192b\],
+.light .bg-\[\#121929\],
+.light .bg-\[\#121b2d\],
+.light .bg-\[\#121b30\],
+.light .bg-\[\#101828\],
+.light .bg-\[\#10172a\],
 .light .bg-\[\#080d1a\],
 .light .bg-\[\#0b0f1c\],
+.light .bg-\[\#0b1220\],
 .light .bg-\[\#162138\],
+.light .bg-\[\#161d2f\],
 .light .bg-\[\#0e1626\],
+.light .bg-\[\#0e1628\],
 .light .bg-\[\#0b1329\],
 .light .bg-\[\#070e1b\],
+.light .bg-\[\#070e1b\]\/95,
 .light .bg-\[\#0f182e\] {
-  background-color: #ffffff;
-  border-color: #e2e8f0;
-  color: #0f172a;
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
 }
 
 .light .border-slate-800,
 .light .border-slate-800\/80,
+.light .border-slate-700,
 .light .border-\[\#1e2e4a\],
+.light .border-\[\#1e2d4a\],
 .light .border-\[\#1a2842\],
 .light .border-\[\#203154\],
+.light .border-\[\#203152\],
+.light .border-\[\#223252\],
 .light .border-\[\#182a45\] {
-  border-color: #e2e8f0;
+  border-color: var(--border-color);
+}
+
+.light .text-slate-200 {
+  color: #1e293b;
+}
+
+.light nav[aria-label="Main Navigation"] {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #cbd5e1;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
 }
 
 /* Left Vertical Navigation Rail in Light Mode */
@@ -554,6 +596,34 @@ body {
   border-color: #cbd5e1;
   color: #0f172a;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Keep terminal window high-contrast dark in both themes */
+.light .terminal-window {
+  background-color: #020617;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+/* ----------------------------------------------------
+   13. PRINT STYLESHEET FOR CV EXPORT
+   ---------------------------------------------------- */
+@page {
+  margin: 12mm;
+}
+
+@media print {
+  body,
+  .bg-blueprint {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+  }
+
+  .scroll-progress-bar,
+  .custom-cursor {
+    display: none !important;
+  }
 }
 
 

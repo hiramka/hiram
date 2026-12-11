@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, ExternalLink, Github, CheckCircle2, Cpu, Layers } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
+import { useDialogModal } from '../hooks/useDialogModal';
 
 interface CaseStudyModalProps {
   project: ProjectItem | null;
@@ -8,14 +9,30 @@ interface CaseStudyModalProps {
 }
 
 export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose }) => {
+  const dialogRef = useDialogModal(Boolean(project), onClose);
+
   if (!project) return null;
 
   return (
-    <div className="modal-overlay">
-      <div className="modal-content p-6 sm:p-8 max-w-4xl relative overflow-y-auto max-h-[90vh]">
+    <div
+      className="modal-overlay"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="case-study-modal-title"
+        tabIndex={-1}
+        className="modal-content p-6 sm:p-8 max-w-4xl relative overflow-y-auto max-h-[90vh] outline-none"
+      >
         {/* Top Close Button */}
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close case study"
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white transition-colors cursor-pointer rounded-full bg-[#0d1424] border border-[#1e2e4a]"
           title="Close Case Study"
         >
@@ -38,7 +55,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
         </div>
 
         {/* Title */}
-        <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-white mb-2">
+        <h2
+          id="case-study-modal-title"
+          className="text-2xl sm:text-4xl font-extrabold font-display text-white mb-2"
+        >
           {project.title}
         </h2>
         <p className="text-sm font-mono text-blue-400 mb-6">
