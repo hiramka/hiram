@@ -1,67 +1,38 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Cpu } from 'lucide-react';
+import {
+  Difficulty,
+  calculateWinnerResult,
+  getAIMove,
+} from '../utils/ticTacToeAi';
 
-const WINNING_LINES = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
-  [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
-  [0, 4, 8], [2, 4, 6],            // diagonals
-];
-
-function calculateWinner(squares: (string | null)[]) {
-  for (const [a, b, c] of WINNING_LINES) {
-    if (squares[a] && squares[a] === squares[b] && squares[a] === squares[c]) {
-      return squares[a];
-    }
-  }
-  return null;
-}
-
-// Calibrated AI Move Engine (~45% Win Rate against humans)
-function getAIMove(currentBoard: (string | null)[]): number | null {
-  const findCompleting = (mark: 'X' | 'O') => {
-    for (const [a, b, c] of WINNING_LINES) {
-      const vals = [currentBoard[a], currentBoard[b], currentBoard[c]];
-      if (vals.filter((v) => v === mark).length === 2 && vals.includes(null)) {
-        return [a, b, c].find((idx) => currentBoard[idx] === null) ?? null;
-      }
-    }
-    return null;
-  };
-
-  // 1. Immediate Win: AI always takes a completing winning move (100%)
-  const winMove = findCompleting('O');
-  if (winMove !== null) return winMove;
-
-  // 2. High-rate Block: 82% chance AI blocks the player's 3-in-a-row
-  const blockMove = findCompleting('X');
-  if (blockMove !== null && Math.random() < 0.82) {
-    return blockMove;
-  }
-
-  // 3. Center Control (75% probability if available)
-  if (currentBoard[4] === null && Math.random() < 0.75) {
-    return 4;
-  }
-
-  // 4. Corner Control for forks & diagonal attacks (70% probability)
-  const corners = [0, 2, 6, 8].filter((idx) => currentBoard[idx] === null);
-  if (corners.length > 0 && Math.random() < 0.7) {
-    return corners[Math.floor(Math.random() * corners.length)];
-  }
-
-  // 5. Random fallback from remaining empty tiles
-  const empty = currentBoard
-    .map((val, idx) => (val === null ? idx : null))
-    .filter((val): val is number => val !== null);
-
-  if (empty.length === 0) return null;
-  return empty[Math.floor(Math.random() * empty.length)];
-}
+const DIFFICULTY_META: Record<
+  Difficulty,
+  { label: string; description: string; badgeClass: string }
+> = {
+  casual: {
+    label: 'Casual',
+    description: 'Warm-up heuristic AI — leaves openings for clever traps.',
+    badgeClass: 'text-emerald-400',
+  },
+  hard: {
+    label: 'Hard',
+    description: 'Tactical AI — always blocks threats and plays deep Minimax 85% of turns.',
+    badgeClass: 'text-amber-400',
+  },
+  unbeatable: {
+    label: 'Unbeatable',
+    description: 'Full Minimax engine with alpha-beta pruning — best you can earn is a draw.',
+    badgeClass: 'text-rose-400',
+  },
+};
 
 export const TicTacToeSection: React.FC = () => {
+  const [difficulty, setDifficulty] = useState<Difficulty>('hard');
   const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
   const [isXNext, setIsXNext] = useState(true);
-  const [winner, setWinner] = useState<string | null>(null);
+  const [winner, setWinner] = useState<'X' | 'O' | 'DRAW' | null>(null);
+  const [winningLine, setWinningLine] = useState<number[]>([]);
   const [starter, setStarter] = useState<'X' | 'O'>('X');
   const [score, setScore] = useState({ human: 0, ai: 0, draws: 0 });
   const aiTimerRef = useRef<number | null>(null);
@@ -77,6 +48,31 @@ export const TicTacToeSection: React.FC = () => {
     return () => clearAiTimer();
   }, []);
 
+  const startFreshBoard = (nextStarter: 'X' | 'O', activeDifficulty: Difficulty) => {
+    clearAiTimer();
+    setStarter(nextStarter);
+    setWinner(null);
+    setWinningLine([]);
+
+    const emptyBoard = Array(9).fill(null);
+
+    if (nextStarter === 'O') {
+      setIsXNext(false);
+      setBoard(emptyBoard);
+      aiTimerRef.current = window.setTimeout(() => {
+        aiTimerRef.current = null;
+        const firstMove = getAIMove(emptyBoard, activeDifficulty) ?? 4;
+        const b = Array(9).fill(null);
+        b[firstMove] = 'O';
+        setBoard(b);
+        setIsXNext(true);
+      }, 400);
+    } else {
+      setBoard(emptyBoard);
+      setIsXNext(true);
+    }
+  };
+
   const handleCellClick = (index: number) => {
     if (board[index] || winner || !isXNext) return;
 
@@ -84,9 +80,10 @@ export const TicTacToeSection: React.FC = () => {
     nextBoard[index] = 'X';
     setBoard(nextBoard);
 
-    const win = calculateWinner(nextBoard);
-    if (win) {
-      setWinner(win);
+    const winResult = calculateWinnerResult(nextBoard);
+    if (winResult) {
+      setWinner(winResult.winner);
+      setWinningLine(winResult.line);
       setScore((prev) => ({ ...prev, human: prev.human + 1 }));
       void import('canvas-confetti').then((m) =>
         m.default({ particleCount: 100, spread: 70, origin: { y: 0.6 } })
@@ -103,18 +100,20 @@ export const TicTacToeSection: React.FC = () => {
     // AI turn (O)
     setIsXNext(false);
     clearAiTimer();
+    const activeDifficulty = difficulty;
     aiTimerRef.current = window.setTimeout(() => {
       aiTimerRef.current = null;
-      const aiIndex = getAIMove(nextBoard);
+      const aiIndex = getAIMove(nextBoard, activeDifficulty);
 
       if (aiIndex !== null) {
         const aiBoard = [...nextBoard];
         aiBoard[aiIndex] = 'O';
         setBoard(aiBoard);
 
-        const aiWin = calculateWinner(aiBoard);
-        if (aiWin) {
-          setWinner(aiWin);
+        const aiWinResult = calculateWinnerResult(aiBoard);
+        if (aiWinResult) {
+          setWinner(aiWinResult.winner);
+          setWinningLine(aiWinResult.line);
           setScore((prev) => ({ ...prev, ai: prev.ai + 1 }));
         } else if (aiBoard.every((cell) => cell !== null)) {
           setWinner('DRAW');
@@ -126,38 +125,21 @@ export const TicTacToeSection: React.FC = () => {
   };
 
   const resetGame = () => {
-    clearAiTimer();
     const nextStarter = starter === 'X' ? 'O' : 'X';
-    setStarter(nextStarter);
-    setWinner(null);
+    startFreshBoard(nextStarter, difficulty);
+  };
 
-    const emptyBoard = Array(9).fill(null);
-
-    if (nextStarter === 'O') {
-      // AI starts this round
-      setIsXNext(false);
-      setBoard(emptyBoard);
-      aiTimerRef.current = window.setTimeout(() => {
-        aiTimerRef.current = null;
-        // AI chooses center or corner on turn 1
-        const initialMoves = [4, 0, 2, 6, 8];
-        const firstMove = initialMoves[Math.floor(Math.random() * initialMoves.length)];
-        const b = Array(9).fill(null);
-        b[firstMove] = 'O';
-        setBoard(b);
-        setIsXNext(true);
-      }, 400);
-    } else {
-      // Human starts this round
-      setBoard(emptyBoard);
-      setIsXNext(true);
-    }
+  const handleDifficultyChange = (nextDifficulty: Difficulty) => {
+    if (nextDifficulty === difficulty) return;
+    setDifficulty(nextDifficulty);
+    startFreshBoard('X', nextDifficulty);
   };
 
   return (
     <section id="playground" className="py-16 border-t border-[#1e2e4a] text-center">
       <div className="max-w-2xl mx-auto space-y-4">
         <div className="flex items-center justify-center gap-2 text-xs font-mono tracking-widest text-slate-400 uppercase">
+          <Cpu size={14} className="text-blue-400" />
           LET'S PLAY WITH ME
         </div>
 
@@ -166,16 +148,47 @@ export const TicTacToeSection: React.FC = () => {
         </h2>
 
         <p className="text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
-          A short break from case studies. You're X, Hiram is playing O — balanced AI with a ~45% win rate challenge. Take turns and see who removes the last bit of friction.
+          You're X, Hiram is playing O.{' '}
+          <span className="text-slate-200 font-medium">
+            {DIFFICULTY_META[difficulty].description}
+          </span>
         </p>
 
+        {/* Difficulty Selector */}
+        <div
+          role="group"
+          aria-label="AI Difficulty"
+          className="inline-flex items-center gap-1 p-1 rounded-full bg-[#0d1424] border border-[#1e2e4a]"
+        >
+          {(['casual', 'hard', 'unbeatable'] as Difficulty[]).map((level) => {
+            const isSelected = difficulty === level;
+            return (
+              <button
+                key={level}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => handleDifficultyChange(level)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer ${
+                  isSelected
+                    ? 'bg-blue-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {DIFFICULTY_META[level].label}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Live Score Counter Badge */}
-        <div className="inline-flex items-center gap-4 px-4 py-1.5 rounded-full bg-[#101828] border border-[#1e2e4a] text-xs font-mono shadow-md">
-          <span className="text-blue-400 font-bold">You (X): {score.human}</span>
-          <span className="text-slate-600">|</span>
-          <span className="text-emerald-400 font-bold">Hiram (O): {score.ai}</span>
-          <span className="text-slate-600">|</span>
-          <span className="text-slate-400">Ties: {score.draws}</span>
+        <div>
+          <div className="inline-flex items-center gap-4 px-4 py-1.5 rounded-full bg-[#101828] border border-[#1e2e4a] text-xs font-mono shadow-md">
+            <span className="text-blue-400 font-bold">You (X): {score.human}</span>
+            <span className="text-slate-600">|</span>
+            <span className="text-emerald-400 font-bold">Hiram (O): {score.ai}</span>
+            <span className="text-slate-600">|</span>
+            <span className="text-slate-400">Ties: {score.draws}</span>
+          </div>
         </div>
 
         {/* Turn & Match Status */}
@@ -191,27 +204,36 @@ export const TicTacToeSection: React.FC = () => {
           ) : isXNext ? (
             <span>Your turn — you're <span className="text-blue-400">X</span> {starter === 'O' ? '(Hiram opened)' : ''}</span>
           ) : (
-            <span className="text-slate-400 animate-pulse">Hiram is thinking...</span>
+            <span className="text-slate-400 animate-pulse">Hiram is calculating...</span>
           )}
         </div>
 
         {/* Game Board Container */}
         <div className="w-[320px] h-[320px] mx-auto my-5 p-3 rounded-2xl border-2 border-slate-200/80 bg-[#12192b] shadow-2xl">
           <div className="grid grid-cols-3 grid-rows-3 w-full h-full border border-blue-500/30 rounded-xl overflow-hidden divide-x divide-y divide-blue-500/30">
-            {board.map((cell, idx) => (
-              <button
-                key={idx}
-                type="button"
-                disabled={Boolean(cell || winner || !isXNext)}
-                onClick={() => handleCellClick(idx)}
-                aria-label={`Row ${Math.floor(idx / 3) + 1} column ${(idx % 3) + 1}: ${cell ?? 'empty'}`}
-                className="flex items-center justify-center text-4xl font-bold font-mono transition-colors hover:bg-blue-500/10 cursor-pointer disabled:cursor-default"
-              >
-                <span className={cell === 'X' ? 'text-blue-400' : 'text-emerald-400'}>
-                  {cell}
-                </span>
-              </button>
-            ))}
+            {board.map((cell, idx) => {
+              const isWinningCell = winningLine.includes(idx);
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  disabled={Boolean(cell || winner || !isXNext)}
+                  onClick={() => handleCellClick(idx)}
+                  aria-label={`Row ${Math.floor(idx / 3) + 1} column ${(idx % 3) + 1}: ${cell ?? 'empty'}`}
+                  className={`flex items-center justify-center text-4xl font-bold font-mono transition-colors hover:bg-blue-500/10 cursor-pointer disabled:cursor-default ${
+                    isWinningCell
+                      ? winner === 'X'
+                        ? 'bg-emerald-500/20'
+                        : 'bg-rose-500/20'
+                      : ''
+                  }`}
+                >
+                  <span className={cell === 'X' ? 'text-blue-400' : 'text-emerald-400'}>
+                    {cell}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
