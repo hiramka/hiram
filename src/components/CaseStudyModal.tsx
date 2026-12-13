@@ -70,6 +70,8 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           <img
             src={project.imageUrl}
             alt={project.title}
+            width={800}
+            height={420}
             className="w-full h-full object-cover"
           />
         </div>

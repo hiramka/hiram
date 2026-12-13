@@ -28,3 +28,5 @@ downloaded_bundle.*
 
 
 .vercel
+playwright-report/
+test-results/

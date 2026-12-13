@@ -113,7 +113,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           type="button"
           onClick={handleClose}
           aria-label="Close contact dialog"
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
         >
           <X size={20} />
         </button>
@@ -241,7 +241,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="contact-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Your Name *
                 </label>
                 <input
@@ -252,12 +252,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Jane Doe"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-[#0d1424] text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1424] text-slate-900 dark:text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-300 mb-1">
+                <label htmlFor="contact-email" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   Email Address *
                 </label>
                 <input
@@ -268,13 +268,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="jane@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-[#0d1424] text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1424] text-slate-900 dark:text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="contact-category" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="contact-category" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Project Category
               </label>
               <select
@@ -282,7 +282,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 disabled={status === 'submitting'}
                 value={form.projectType}
                 onChange={(e) => setForm({ ...form, projectType: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-[#0d1424] text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1424] text-slate-900 dark:text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
               >
                 <option value="Web Development">Web Development</option>
                 <option value="API Architecture">API Architecture</option>
@@ -293,7 +293,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             </div>
 
             <div>
-              <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-300 mb-1">
+              <label htmlFor="contact-message" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Project Details / Message *
               </label>
               <textarea
@@ -304,7 +304,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Tell me about your goals, timelines, or questions..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-700 bg-[#0d1424] text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0d1424] text-slate-900 dark:text-white text-sm outline-none focus:border-blue-500 disabled:opacity-60"
               />
             </div>
 

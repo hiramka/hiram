@@ -215,6 +215,8 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="/images/me-small.jpg"
                 alt={PORTFOLIO_DATA.personal.name}
+                width={96}
+                height={96}
                 className="w-full h-full object-cover"
                 loading="eager"
               />
@@ -282,61 +284,81 @@ export const Hero: React.FC<HeroProps> = ({
             <p className="text-[11px] font-mono text-center text-slate-400 mb-2.5">
               ⚡ Interactive Tools (Tap to test):
             </p>
-            <div className="grid grid-cols-4 gap-2 text-center">
+            <div className="grid grid-cols-5 gap-1.5 sm:gap-2 text-center">
               {/* Coffee */}
               <button
+                type="button"
                 onClick={() => {
                   soundFx.playCoffeeSip();
-                  import('canvas-confetti').then((m) => m.default({ particleCount: 30, spread: 45, origin: { y: 0.6 } }));
+                  void import('canvas-confetti').then((m) => m.default({ particleCount: 30, spread: 45, origin: { y: 0.6 } }));
                 }}
-                className="p-2.5 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
+                className="p-2 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1 active:scale-95 transition-transform cursor-pointer"
                 title="Sip Coffee"
               >
-                <img src="/images/coffee1.png" alt="Coffee" className="w-6 h-8 object-contain" />
-                <span className="text-[10px] font-mono text-slate-300 font-bold">Coffee</span>
+                <img src="/images/coffee1.webp" alt="Coffee" width={24} height={32} className="w-6 h-8 object-contain" />
+                <span className="text-[9px] sm:text-[10px] font-mono text-slate-300 font-bold">Coffee</span>
               </button>
 
               {/* Lamp */}
               <button
+                type="button"
                 onClick={() => {
                   soundFx.playLampSwitch();
                   onToggleTheme?.();
                 }}
-                className="p-2.5 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
+                className="p-2 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1 active:scale-95 transition-transform cursor-pointer"
                 title="Toggle Theme"
               >
-                <img src="/images/bluelamp1.png" alt="Lamp" className="w-7 h-8 object-contain" />
-                <span className="text-[10px] font-mono text-slate-300 font-bold">Mood</span>
+                <img src="/images/bluelamp1.webp" alt="Lamp" width={28} height={32} className="w-7 h-8 object-contain" />
+                <span className="text-[9px] sm:text-[10px] font-mono text-slate-300 font-bold">Mood</span>
+              </button>
+
+              {/* Shipped Projects Folder */}
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playFolderOpen();
+                  onOpenFolder();
+                }}
+                className="p-2 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1 active:scale-95 transition-transform cursor-pointer"
+                title="Shipped Projects"
+              >
+                <div className="w-7 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-blue-400 border border-sky-300 flex items-center justify-center text-white">
+                  <Folder size={15} />
+                </div>
+                <span className="text-[9px] sm:text-[10px] font-mono text-slate-300 font-bold">Projects</span>
               </button>
 
               {/* Phone */}
               <button
+                type="button"
                 onClick={() => {
                   soundFx.playPhoneRing();
                   setPhoneRinging(true);
                   onOpenContact();
                   setTimeout(() => setPhoneRinging(false), 2000);
                 }}
-                className="p-2.5 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
+                className="p-2 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1 active:scale-95 transition-transform cursor-pointer"
                 title="Contact"
               >
-                <img src="/images/blue_phone.png" alt="Phone" className={`w-7 h-8 object-contain ${phoneRinging ? 'animate-bounce' : ''}`} />
-                <span className="text-[10px] font-mono text-slate-300 font-bold">Contact</span>
+                <img src="/images/blue_phone.webp" alt="Phone" width={28} height={32} className={`w-7 h-8 object-contain ${phoneRinging ? 'animate-bounce' : ''}`} />
+                <span className="text-[9px] sm:text-[10px] font-mono text-slate-300 font-bold">Contact</span>
               </button>
 
               {/* Terminal */}
               <button
+                type="button"
                 onClick={() => {
                   soundFx.playTerminalClack();
                   onOpenTerminal();
                 }}
-                className="p-2.5 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
+                className="p-2 rounded-2xl bg-[#0d1424] border border-[#1e2e4a] flex flex-col items-center gap-1 active:scale-95 transition-transform cursor-pointer"
                 title="Terminal"
               >
                 <div className="w-7 h-8 rounded-lg bg-sky-950 border border-sky-400 flex items-center justify-center text-sky-400">
                   <Terminal size={15} />
                 </div>
-                <span className="text-[10px] font-mono text-slate-300 font-bold">Terminal</span>
+                <span className="text-[9px] sm:text-[10px] font-mono text-slate-300 font-bold">Terminal</span>
               </button>
             </div>
           </div>
@@ -369,8 +391,10 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <div className="relative w-16 h-20 mx-auto flex items-center justify-center filter drop-shadow-2xl hover:scale-110 transition-transform cursor-grab active:cursor-grabbing">
               <img
-                src="/images/coffee1.png"
+                src="/images/coffee1.webp"
                 alt="Coffee Cup"
+                width={56}
+                height={72}
                 className="w-14 h-[72px] object-contain pointer-events-none"
               />
             </div>
@@ -401,6 +425,8 @@ export const Hero: React.FC<HeroProps> = ({
               <img
                 src="/images/me-small.jpg"
                 alt={PORTFOLIO_DATA.personal.name}
+                width={112}
+                height={112}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -486,8 +512,10 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="absolute -inset-8 bg-yellow-400/30 rounded-full blur-2xl pointer-events-none" />
               )}
               <img
-                src="/images/bluelamp1.png"
+                src="/images/bluelamp1.webp"
                 alt="Desk Lamp"
+                width={104}
+                height={104}
                 className={`w-[104px] h-[104px] object-contain filter drop-shadow-2xl transition-all pointer-events-none ${darkMode ? 'brightness-125 scale-105' : 'brightness-90 opacity-80'}`}
               />
             </div>
@@ -522,8 +550,10 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="relative inline-block cursor-pointer">
               <div className={`${phoneRinging ? 'animate-bounce' : 'hover:scale-110 transition-transform'}`}>
                 <img
-                  src="/images/blue_phone.png"
+                  src="/images/blue_phone.webp"
                   alt="Retro Phone"
+                  width={88}
+                  height={88}
                   className="w-[88px] h-[88px] object-contain filter drop-shadow-2xl pointer-events-none"
                 />
               </div>

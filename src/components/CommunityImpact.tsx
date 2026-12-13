@@ -46,24 +46,23 @@ export const CommunityImpact: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="w-72 sm:w-80 flex-shrink-0 p-5 rounded-2xl bg-[#0c1425] border border-[#1e2e4a] shadow-xl hover:border-blue-500/60 transition-all duration-300 group hover:-translate-y-1"
+                className="w-72 sm:w-80 flex-shrink-0 p-5 rounded-2xl bg-[#0c1425] border border-[#1e2e4a] shadow-xl transition-colors duration-300"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-bold border ${item.badgeBg} ${item.color}`}>
                     {item.category}
                   </span>
-                  <div className={`p-2 rounded-xl bg-[#121b30] border border-[#203152] ${item.color} group-hover:scale-110 transition-transform`}>
+                  <div className={`p-2 rounded-xl bg-[#121b30] border border-[#203152] ${item.color}`}>
                     <Icon size={18} />
                   </div>
                 </div>
 
-                <h3 className="text-sm font-bold font-display text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                <h3 className="text-sm font-bold font-display text-white leading-snug">
                   {item.title}
                 </h3>
 
                 <div className="mt-4 pt-3 border-t border-[#1a2842] flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span>Community Event</span>
-                  <span className="text-blue-400 group-hover:translate-x-1 transition-transform inline-block">→</span>
+                  <span>Community Milestone</span>
                 </div>
               </div>
             );
@@ -79,24 +78,23 @@ export const CommunityImpact: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="w-72 sm:w-80 flex-shrink-0 p-5 rounded-2xl bg-[#0c1425] border border-[#1e2e4a] shadow-xl hover:border-emerald-500/60 transition-all duration-300 group hover:-translate-y-1"
+                className="w-72 sm:w-80 flex-shrink-0 p-5 rounded-2xl bg-[#0c1425] border border-[#1e2e4a] shadow-xl transition-colors duration-300"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className={`px-2.5 py-1 rounded-md text-[10px] font-mono font-bold border ${item.badgeBg} ${item.color}`}>
                     {item.category}
                   </span>
-                  <div className={`p-2 rounded-xl bg-[#121b30] border border-[#203152] ${item.color} group-hover:scale-110 transition-transform`}>
+                  <div className={`p-2 rounded-xl bg-[#121b30] border border-[#203152] ${item.color}`}>
                     <Icon size={18} />
                   </div>
                 </div>
 
-                <h3 className="text-sm font-bold font-display text-white group-hover:text-emerald-300 transition-colors leading-snug">
+                <h3 className="text-sm font-bold font-display text-white leading-snug">
                   {item.title}
                 </h3>
 
                 <div className="mt-4 pt-3 border-t border-[#1a2842] flex items-center justify-between text-[11px] font-mono text-slate-400">
-                  <span>Community Event</span>
-                  <span className="text-emerald-400 group-hover:translate-x-1 transition-transform inline-block">→</span>
+                  <span>Community Milestone</span>
                 </div>
               </div>
             );

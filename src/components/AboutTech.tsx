@@ -26,21 +26,21 @@ export const AboutTech: React.FC<{ onOpenCerts: () => void }> = ({ onOpenCerts }
             Still early, already shipping what I build.
           </h2>
 
-          <p className="text-base text-slate-300 leading-relaxed font-normal">
-            I'm a full stack developer based in Nairobi — founder of <strong className="text-white">Ascendancy Solutions</strong>, where I build AI automations and MVPs for people who need something shipped, not just demoed. Outside of client work, I go deep on systems programming and database internals for the sake of understanding how the tools I use every day actually work.
+          <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
+            I'm a full stack developer based in Nairobi — founder of <strong className="text-slate-900 dark:text-white">Ascendancy Solutions</strong>, where I build AI automations and MVPs for people who need something shipped, not just demoed. Outside of client work, I go deep on systems programming and database internals for the sake of understanding how the tools I use every day actually work.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href="#contact"
-              className="px-6 py-3 rounded-full bg-white text-slate-950 font-bold text-xs shadow-lg hover:bg-gray-100 transition-transform hover:scale-105"
+              className="px-6 py-3 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold text-xs shadow-lg hover:opacity-90 transition-transform hover:scale-105"
             >
               MORE ABOUT ME
             </a>
             <button
               type="button"
               onClick={onOpenCerts}
-              className="px-6 py-3 rounded-full bg-[#10172a] border border-[#223252] text-white font-bold text-xs shadow-lg hover:bg-[#16223d] transition-transform hover:scale-105 cursor-pointer"
+              className="px-6 py-3 rounded-full bg-slate-100 border border-slate-300 text-slate-900 hover:bg-slate-200 dark:bg-[#10172a] dark:border-[#223252] dark:text-white font-bold text-xs shadow-lg dark:hover:bg-[#16223d] transition-transform hover:scale-105 cursor-pointer"
             >
               EDUCATION &amp; CERTS
             </button>

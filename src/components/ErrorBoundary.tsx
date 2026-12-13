@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertTriangle, RotateCcw } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -12,7 +13,7 @@ interface ErrorBoundaryState {
 
 /**
  * Catches runtime or lazy-chunk loading errors so stale deployments
- * present a clean recovery prompt instead of crashing the whole UI.
+ * present a clean recovery prompt and report telemetry instead of crashing.
  */
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   public state: ErrorBoundaryState = { hasError: false };
@@ -23,6 +24,28 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
 
   public componentDidCatch(error: Error, info: React.ErrorInfo) {
     console.error('UI ErrorBoundary caught an error:', error, info);
+    trackEvent('client_error', {
+      message: error.message.slice(0, 120),
+    });
+
+    const webhookUrl = import.meta.env.VITE_ERROR_WEBHOOK_URL;
+    if (webhookUrl && typeof navigator !== 'undefined') {
+      const payload = JSON.stringify({
+        text: `[Portfolio Client Error] ${error.name}: ${error.message}`,
+        url: typeof window !== 'undefined' ? window.location.href : '',
+        timestamp: new Date().toISOString(),
+      });
+      if (typeof navigator.sendBeacon === 'function') {
+        navigator.sendBeacon(webhookUrl, payload);
+      } else {
+        void fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payload,
+          keepalive: true,
+        }).catch(() => {});
+      }
+    }
   }
 
   private handleReload = () => {

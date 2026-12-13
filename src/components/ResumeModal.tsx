@@ -58,22 +58,22 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
       aria-modal="true"
       aria-labelledby="resume-modal-title"
       tabIndex={-1}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#070a13]/95 backdrop-blur-2xl text-slate-200 outline-none print:static print:inset-auto print:overflow-visible print:bg-white print:text-slate-900"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-100/95 dark:bg-[#070a13]/95 backdrop-blur-2xl text-slate-800 dark:text-slate-200 outline-none print:static print:inset-auto print:overflow-visible print:bg-white print:text-slate-900"
     >
       {/* Top Bar Header (Hidden when printing) */}
-      <div className="sticky top-0 z-40 flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#070a13]/90 backdrop-blur-md print:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#070a13]/90 backdrop-blur-md print:hidden">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close resume"
-          className="flex items-center gap-2 text-xs font-mono tracking-widest text-slate-400 hover:text-white uppercase transition-colors cursor-pointer"
+          className="flex items-center gap-2 text-xs font-mono tracking-widest text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white uppercase transition-colors cursor-pointer"
         >
           <ArrowLeft size={16} /> BACK
         </button>
 
         <h2
           id="resume-modal-title"
-          className="text-sm font-bold font-display text-white tracking-wide"
+          className="text-sm font-bold font-display text-slate-900 dark:text-white tracking-wide"
         >
           {PORTFOLIO_DATA.personal.name} — Official Curriculum Vitae
         </h2>
@@ -105,6 +105,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             <img
               src="/images/me-small.jpg"
               alt={PORTFOLIO_DATA.personal.name}
+              width={144}
+              height={144}
               className="w-full h-full object-cover rounded-full"
             />
             <div className="absolute top-2 right-2 pointer-events-none transform translate-x-2 -translate-y-1 print:hidden">
@@ -140,7 +142,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
           <button
             type="button"
             onClick={handleExportPdf}
-            className="w-full py-3 rounded-full bg-[#161d2f] hover:bg-[#1e273e] text-white font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 border border-slate-700 shadow-xl transition-all cursor-pointer print:hidden"
+            className="w-full py-3 rounded-full bg-slate-900 hover:bg-slate-800 dark:bg-[#161d2f] dark:hover:bg-[#1e273e] text-white font-mono text-xs font-bold tracking-wider uppercase flex items-center justify-center gap-2 border border-slate-700 shadow-xl transition-all cursor-pointer print:hidden"
           >
             <Printer size={14} /> PRINT / SAVE CV AS PDF
           </button>

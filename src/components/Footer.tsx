@@ -28,14 +28,14 @@ export const Footer: React.FC = () => {
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Left info */}
         <div className="flex items-center gap-3">
-          <span className="font-bold text-white font-display">{PORTFOLIO_DATA.personal.name}</span>
+          <span className="font-bold text-slate-900 dark:text-white font-display">{PORTFOLIO_DATA.personal.name}</span>
           <span>© {new Date().getFullYear()} — All rights reserved.</span>
         </div>
 
         {/* Middle Nairobi clock */}
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0d1424] border border-[#1e2e4a] font-mono text-[11px]">
           <Clock size={12} className="text-blue-400" />
-          <span>Nairobi Local Time: <strong className="text-white">{time || '11:57 AM'} EAT</strong></span>
+          <span>Nairobi Local Time: <strong className="text-slate-900 dark:text-white">{time || '11:57 AM'} EAT</strong></span>
         </div>
 
         {/* Social Icons (GitHub, LinkedIn, Instagram) */}

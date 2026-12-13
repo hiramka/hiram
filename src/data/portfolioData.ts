@@ -153,7 +153,7 @@ export const PORTFOLIO_DATA: {
       techStack: ['React 19', 'Vite', 'Tailwind CSS', 'NestJS', 'TypeScript', 'TypeORM', 'PostgreSQL', 'M-Pesa API'],
       githubUrl: 'https://github.com/hiramka/sportsman',
       liveUrl: 'https://sportsman.ke/',
-      imageUrl: '/images/cs/covers/sportsman-cover.png',
+      imageUrl: '/images/cs/covers/sportsman-cover.webp',
     },
     {
       id: 'citycare',
@@ -170,7 +170,7 @@ export const PORTFOLIO_DATA: {
       ],
       techStack: ['Python', 'Flask', 'React', 'Vite', 'PostgreSQL', 'MySQL', 'Flask-SQLAlchemy', 'Alembic', 'JWT Auth', 'Docker'],
       githubUrl: 'https://github.com/hiramka/citycare-pos',
-      imageUrl: '/images/cs/covers/citycare-cover.png',
+      imageUrl: '/images/cs/covers/citycare-cover.webp',
     },
     {
       id: 'ascendancy-agency',
@@ -188,7 +188,7 @@ export const PORTFOLIO_DATA: {
       techStack: ['React 19', 'Vite', 'Tailwind CSS', 'Framer Motion', 'TypeScript', 'Node.js', 'Vercel'],
       githubUrl: 'https://github.com/hiramka/ascendancy-solutions',
       liveUrl: 'https://ascendancy-solutions.app/',
-      imageUrl: '/images/cs/covers/ascendancy-cover.png',
+      imageUrl: '/images/cs/covers/ascendancy-cover.webp',
     },
     {
       id: 'pastlens',
@@ -210,7 +210,7 @@ export const PORTFOLIO_DATA: {
       githubUrl: 'https://github.com/Past-Lens/past_lens',
       liveUrl: 'https://pastlens.vercel.app/',
       awardBadge: '🏆 1st Runner-Up @ KeMU',
-      imageUrl: '/images/cs/covers/pastlens-cover.png',
+      imageUrl: '/images/cs/covers/pastlens-cover.webp',
     },
   ],
 
@@ -220,7 +220,7 @@ export const PORTFOLIO_DATA: {
       title: 'Ethical Hacker',
       issueDate: 'Issued 02 Dec 2025',
       badge: 'CERTIFICATION',
-      imageUrl: '/images/education/cisco-ethical-hacker.png',
+      imageUrl: '/images/education/cisco-ethical-hacker.webp',
       issuer: 'Cisco Networking Academy',
     },
     {
@@ -228,7 +228,7 @@ export const PORTFOLIO_DATA: {
       title: 'Networking Essentials',
       issueDate: 'Issued 23 Apr 2024',
       badge: 'CERTIFICATION',
-      imageUrl: '/images/education/cisco-networking-essentials.png',
+      imageUrl: '/images/education/cisco-networking-essentials.webp',
       issuer: 'Cisco Networking Academy',
     },
     {
@@ -236,7 +236,7 @@ export const PORTFOLIO_DATA: {
       title: 'Partner: CPA - Programming Essentials in C++',
       issueDate: 'Issued 23 Nov 2023',
       badge: 'CERTIFICATION',
-      imageUrl: '/images/education/cisco-cpp-essentials.png',
+      imageUrl: '/images/education/cisco-cpp-essentials.webp',
       issuer: 'Cisco Networking Academy',
     },
   ],

@@ -439,12 +439,18 @@ body {
   box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
 }
 
-.light h1.text-white,
-.light h2.text-white,
-.light h3.text-white,
-.light h4.text-white,
+.light :is(h1, h2, h3, h4, p, span, strong, label).text-white:not(.terminal-window *):not(.bg-blue-600 *):not(.bg-emerald-600 *):not(.bg-rose-600 *):not(.bg-slate-950\/80),
 .light .text-white-heading {
   color: #0f172a;
+}
+
+.light :is(button, a, input, select, textarea).text-white:not(.bg-blue-600):not(.bg-emerald-600):not(.bg-rose-600):not(.bg-slate-900):not(.bg-\[\#18181b\]):not(.terminal-window *) {
+  color: #0f172a;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #64748b;
 }
 
 .light .text-slate-300,
@@ -459,6 +465,7 @@ body {
 /* Cards & Section Container Overrides in Light Mode */
 .light .bg-\[\#0d1424\],
 .light .bg-\[\#070a13\],
+.light .bg-\[\#070a13\]\/70,
 .light .bg-\[\#070a13\]\/95,
 .light .bg-\[\#070a13\]\/90,
 .light .bg-\[\#0a0f1d\]\/50,
